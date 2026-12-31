@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英単語 読み上げ＆発音チェック単語帳（アルファベット順）</title>
+<title>英単語 読み上げ＆発音チェック単語帳</title>
 <style>
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -19,12 +19,26 @@
     color: #1a202c;
     margin-bottom: 12px;
   }
+  .meta-box {
+    background: #fff;
+    border-left: 4px solid #3182ce;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    color: #2d3748;
+    display: none;
+  }
+  .meta-box div { margin-bottom: 4px; }
+  .meta-box div:last-child { margin-bottom: 0; }
+  .meta-label { font-weight: bold; color: #4a5568; margin-right: 6px; }
   .toolbar {
     background: #fff;
     padding: 14px 18px;
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -171,7 +185,9 @@
 </head>
 <body>
 
-<h1>How to Read a Book 単語帳</h1>
+<h1 id="page-title">英単語 読み上げ＆発音チェック単語帳</h1>
+
+<div class="meta-box" id="meta-box"></div>
 
 <div class="toolbar">
   <div class="file-loader">
@@ -209,6 +225,8 @@ const statusBar = document.getElementById("status-bar");
 const pageFilter = document.getElementById("page-filter");
 const sortOrder = document.getElementById("sort-order");
 const jsonInput = document.getElementById("json-input");
+const metaBox = document.getElementById("meta-box");
+const pageTitle = document.getElementById("page-title");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -222,6 +240,36 @@ function speakText(text) {
 
 function normalize(str) {
   return str.toLowerCase().replace(/[.,!?'"-]/g, "").trim();
+}
+
+function renderMeta(meta) {
+  if (!meta) {
+    metaBox.style.display = "none";
+    return;
+  }
+  if (meta.title) {
+    pageTitle.textContent = `${meta.title} 単語帳`;
+    document.title = `${meta.title} 単語帳`;
+  }
+  let html = "";
+  if (meta.title) {
+    html += `<div><span class="meta-label">書籍/タイトル:</span>${meta.title}</div>`;
+  }
+  if (meta.authors && meta.authors.length > 0) {
+    html += `<div><span class="meta-label">著作者:</span>${meta.authors.join(", ")}</div>`;
+  }
+  if (meta.url) {
+    html += `<div><span class="meta-label">URL:</span><a href="${meta.url}" target="_blank" rel="noopener noreferrer">${meta.url}</a></div>`;
+  }
+  if (meta.source_files && meta.source_files.length > 0) {
+    html += `<div><span class="meta-label">参照ファイル:</span>${meta.source_files.join(", ")}</div>`;
+  }
+  if (html) {
+    metaBox.innerHTML = html;
+    metaBox.style.display = "block";
+  } else {
+    metaBox.style.display = "none";
+  }
 }
 
 function updatePageFilterOptions(data) {
@@ -345,11 +393,20 @@ function renderList() {
   });
 }
 
-function loadData(data, sourceName) {
-  allVocabData = data;
-  updatePageFilterOptions(data);
+function loadData(rawData, sourceName) {
+  if (Array.isArray(rawData)) {
+    allVocabData = rawData;
+    renderMeta(null);
+  } else if (rawData && Array.isArray(rawData.words)) {
+    allVocabData = rawData.words;
+    renderMeta(rawData.meta || null);
+  } else {
+    statusBar.textContent = "❌ JSONデータの形式が正しくありません。";
+    return;
+  }
+  updatePageFilterOptions(allVocabData);
   renderList();
-  statusBar.textContent = `✅ ${sourceName} から ${data.length} 語のデータを読み込みました。`;
+  statusBar.textContent = `✅ ${sourceName} から ${allVocabData.length} 語のデータを読み込みました。`;
 }
 
 jsonInput.addEventListener("change", (e) => {
