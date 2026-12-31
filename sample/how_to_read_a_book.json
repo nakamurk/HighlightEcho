@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "title": "How to Read a Book",
+    "authors": [
+      "Mortimer J. Adler",
+      "Charles Van Doren"
+    ],
+    "url": "https://example.com/",
+    "source_files": [
+      "image_Ysa8XY.png",
+      "image_KjH3Yo.png",
+      "page31.png"
+    ],
+    "updated_at": "2026-12-31"
+  },
+  "words": [
+    {
+      "page": "p.32",
+      "word": "simultaneously",
+      "ipa": "/ˌsaɪməlˈteɪniəsli/",
+      "meaning": "同時に",
+      "context": "perform both steps simultaneously"
+    },
+    {
+      "page": "p.32",
+      "word": "referred",
+      "ipa": "/rɪˈfɜːrd/",
+      "meaning": "言及した、触れた",
+      "context": "the basic situation to which we have referred before"
+    },
+    {
+      "page": "p.32",
+      "word": "assume",
+      "ipa": "/əˈsuːm/",
+      "meaning": "仮定する、想定する",
+      "context": "Let us assume two further elements"
+    },
+    {
+      "page": "p.32",
+      "word": "further",
+      "ipa": "/ˈfɜːrðər/",
+      "meaning": "さらに、追加の",
+      "context": "two further elements in the situation"
+    },
+    {
+      "page": "p.32",
+      "word": "deserves",
+      "ipa": "/dɪˈzɜːrvz/",
+      "meaning": "～に値する",
+      "context": "whether it deserves an analytical reading"
+    },
+    {
+      "page": "p.32",
+      "word": "suspect",
+      "ipa": "/səˈspekt/",
+      "meaning": "～ではないかと思う、感づく",
+      "context": "But you suspect that it does"
+    },
+    {
+      "page": "p.32",
+      "word": "prefer",
+      "ipa": "/prɪˈfɜːr/",
+      "meaning": "好む、（～と言う方を）好む",
+      "context": "or, as some prefer to say, pre-read it"
+    },
+    {
+      "page": "p.32",
+      "word": "aim",
+      "ipa": "/eɪm/",
+      "meaning": "目的、狙い",
+      "context": "Your main aim is to discover"
+    },
+    {
+      "page": "p.32",
+      "word": "threshing",
+      "ipa": "/ˈθreʃɪŋ/",
+      "meaning": "脱穀の、選別する",
+      "context": "is a threshing process"
+    },
+    {
+      "page": "p.32",
+      "word": "chaff",
+      "ipa": "/tʃæf/",
+      "meaning": "籾殻（もみがら）、価値のないもの",
+      "context": "separate the chaff from the real kernels"
+    },
+    {
+      "page": "p.32",
+      "word": "kernels of nourishment",
+      "ipa": "/ˈkɜːrnlz əv ˈnɜːrɪʃmənt/",
+      "meaning": "栄養のある穀粒、核心となる有益な情報",
+      "context": "from the real kernels of nourishment"
+    },
+    {
+      "page": "p.32",
+      "word": "contention",
+      "ipa": "/kənˈtenʃn/",
+      "meaning": "主張、論点",
+      "context": "what the author's main contention is"
+    },
+    {
+      "page": "p.32",
+      "word": "wasted",
+      "ipa": "/ˈweɪstɪd/",
+      "meaning": "無駄にされた",
+      "context": "will not have been wasted"
+    },
+    {
+      "page": "p.32",
+      "word": "acquire",
+      "ipa": "/əˈkwaɪər/",
+      "meaning": "身につける、習得する",
+      "context": "should not take much time to acquire"
+    },
+    {
+      "page": "p.32",
+      "word": "quite common",
+      "ipa": "/kwaɪt ˈkɑːmən/",
+      "meaning": "ごく一般的である、かなりよくある",
+      "context": "elements that are quite common"
+    },
+    {
+      "page": "p.32",
+      "word": "skim",
+      "ipa": "/skɪm/",
+      "meaning": "ざっと目を通す、拾い読みする",
+      "context": "skim the book"
+    },
+    {
+      "page": "p.32",
+      "word": "worth",
+      "ipa": "/wɜːrθ/",
+      "meaning": "～の価値がある",
+      "context": "all the book is worth to you for the time being"
+    },
+    {
+      "page": "p.32",
+      "word": "least",
+      "ipa": "/liːst/",
+      "meaning": "最も少ない（at least: 少なくとも）",
+      "context": "what the author's main contention is"
+    },
+    {
+      "page": "p.33",
+      "word": "indications",
+      "ipa": "/ˌɪndɪˈkeɪʃnz/",
+      "meaning": "兆候、手がかり、示すもの",
+      "context": "other indications of the scope or aim of the book"
+    },
+    {
+      "page": "p.33",
+      "word": "subject",
+      "ipa": "/ˈsʌbdʒɪkt/",
+      "meaning": "主題、テーマ、題材",
+      "context": "special angle on his subject"
+    },
+    {
+      "page": "p.33",
+      "word": "pause",
+      "ipa": "/pɔːz/",
+      "meaning": "一時停止する、立ち止まる",
+      "context": "you may pause for a moment"
+    },
+    {
+      "page": "p.33",
+      "word": "appropriate",
+      "ipa": "/əˈproʊpriət/",
+      "meaning": "適切な、ふさわしい",
+      "context": "place the book in the appropriate category"
+    },
+    {
+      "page": "p.33",
+      "word": "pigeonhole",
+      "ipa": "/ˈpɪdʒɪnhoʊl/",
+      "meaning": "分類棚、区分、枠組み",
+      "context": "What pigeonhole that already contains other books"
+    },
+    {
+      "page": "p.33",
+      "word": "belong in",
+      "ipa": "/bɪˈlɔːŋ ɪn/",
+      "meaning": "～に属する、～の仲間に入る",
+      "context": "does this one belong in"
+    },
+    {
+      "page": "p.33",
+      "word": "obtain",
+      "ipa": "/əbˈteɪn/",
+      "meaning": "得る、手に入れる",
+      "context": "to obtain a general sense of the book's structure"
+    },
+    {
+      "page": "p.33",
+      "word": "astonishing",
+      "ipa": "/əˈstɑːnɪʃɪŋ/",
+      "meaning": "驚くべき、びっくりするような",
+      "context": "It is astonishing how many people never even glance"
+    },
+    {
+      "page": "p.33",
+      "word": "glance at",
+      "ipa": "/ɡlæns æt/",
+      "meaning": "～をちらっと見る、一瞥する",
+      "context": "never even glance at a book's table of contents"
+    },
+    {
+      "page": "p.33",
+      "word": "considerable",
+      "ipa": "/kənˈsɪdərəbl/",
+      "meaning": "かなりの、相当な",
+      "context": "spend a considerable amount of time"
+    },
+    {
+      "page": "p.33",
+      "word": "expository",
+      "ipa": "/ɪkˈspɑːzətɔːri/",
+      "meaning": "説明的な、解説の（論説文の）",
+      "context": "especially in expository works"
+    },
+    {
+      "page": "p.33",
+      "word": "indicative",
+      "ipa": "/ɪnˈdɪkətɪv/",
+      "meaning": "～を示す、暗示する",
+      "context": "indicative of the topics covered"
+    },
+    {
+      "page": "p.33",
+      "word": "extensive",
+      "ipa": "/ɪkˈstensɪv/",
+      "meaning": "広範な、詳細な、大がかりな",
+      "context": "an extensive analytical table of contents"
+    },
+    {
+      "page": "p.33",
+      "word": "occasionally",
+      "ipa": "/əˈkeɪʒnəli/",
+      "meaning": "時々、たまには",
+      "context": "although occasionally you do still come across"
+    },
+    {
+      "page": "p.33",
+      "word": "decline",
+      "ipa": "/dɪˈklaɪn/",
+      "meaning": "衰退、減少、すたれること",
+      "context": "One reason for the decline of the practice"
+    },
+    {
+      "page": "p.33",
+      "word": "revealing",
+      "ipa": "/rɪˈviːlɪŋ/",
+      "meaning": "多くを明かす、中身をさらけ出す",
+      "context": "a less revealing table of contents"
+    },
+    {
+      "page": "p.33",
+      "word": "seductive",
+      "ipa": "/sɪˈdʌktɪv/",
+      "meaning": "魅力的な、人を惹きつける",
+      "context": "is more seductive than a completely frank and open one"
+    },
+    {
+      "page": "p.33",
+      "word": "more or less lengthy headings",
+      "ipa": "/mɔːr ɔːr les ˈleŋθi ˈhedɪŋz/",
+      "meaning": "多少なりとも長めの見出し",
+      "context": "wrote more or less lengthy headings"
+    },
+    {
+      "page": "p.33",
+      "word": "book of Paradise Lost",
+      "ipa": "/bʊk əv ˈpærədaɪs lɔːst/",
+      "meaning": "『失楽園』の各巻",
+      "context": "for each book of Paradise Lost"
+    },
+    {
+      "page": "p.33",
+      "word": "Decline and Fall of the Roman Empire",
+      "ipa": "/dɪˈklaɪn ənd fɔːl əv ðə ˈroʊmən ˈempaɪər/",
+      "meaning": "『ローマ帝国衰亡史』",
+      "context": "published his Decline and Fall of the Roman Empire"
+    },
+    {
+      "page": "p.33",
+      "word": "no longer common",
+      "ipa": "/noʊ ˈlɔːŋɡər ˈkɑːmən/",
+      "meaning": "もはや一般的ではない",
+      "context": "Such summaries are no longer common"
+    },
+    {
+      "page": "p.33",
+      "word": "be attracted to",
+      "ipa": "/bi əˈtræktɪd tuː/",
+      "meaning": "～に惹きつけられる",
+      "context": "will be attracted to a book with more or less mysterious chapter titles"
+    },
+    {
+      "page": "p.31",
+      "word": "inspectional",
+      "ipa": "/ɪnˈspɛkʃənəl/",
+      "meaning": "点検の",
+      "context": "Inspectional reading is a true level of reading."
+    },
+    {
+      "page": "p.31",
+      "word": "distinct",
+      "ipa": "/dɪˈstɪŋkt/",
+      "meaning": "はっきり異なる、別個の",
+      "context": "It is quite distinct from the level that precedes it"
+    },
+    {
+      "page": "p.31",
+      "word": "cumulative",
+      "ipa": "/ˈkjuːmjələtɪv/",
+      "meaning": "累積的な、積み重ね式の",
+      "context": "the levels of reading are cumulative."
+    },
+    {
+      "page": "p.31",
+      "word": "indeed",
+      "ipa": "/ɪnˈdiːd/",
+      "meaning": "実際、それどころか",
+      "context": "as, indeed, inspectional reading is contained in analytical reading"
+    },
+    {
+      "page": "p.31",
+      "word": "steadily",
+      "ipa": "/ˈstɛdɪli/",
+      "meaning": "着実に、とどこおりなく",
+      "context": "read an author's text more or less steadily"
+    },
+    {
+      "page": "p.31",
+      "word": "stumble",
+      "ipa": "/ˈstʌmbəl/",
+      "meaning": "つまずく、引っかかる",
+      "context": "without stumbling over the grammar and syntax."
+    },
+    {
+      "page": "p.31",
+      "word": "grammar",
+      "ipa": "/ˈɡræmər/",
+      "meaning": "文法",
+      "context": "without stumbling over the grammar and syntax."
+    },
+    {
+      "page": "p.31",
+      "word": "syntax",
+      "ipa": "/ˈsɪntæks/",
+      "meaning": "構文、統語法",
+      "context": "without stumbling over the grammar and syntax."
+    },
+    {
+      "page": "p.31",
+      "word": "involved",
+      "ipa": "/ɪnˈvɑːlvd/",
+      "meaning": "含まれる、必要とされる",
+      "context": "What, then, is involved in inspectional reading?"
+    },
+    {
+      "page": "p.31",
+      "word": "realize",
+      "ipa": "/ˈriːəlaɪz/",
+      "meaning": "理解する、はっきり認識する",
+      "context": "The first thing to realize is that there are two types of inspectional reading."
+    },
+    {
+      "page": "p.31",
+      "word": "aspect",
+      "ipa": "/ˈæspɛkt/",
+      "meaning": "側面、一面",
+      "context": "They are aspects of a single skill"
+    }
+  ]
+}

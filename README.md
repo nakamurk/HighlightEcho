@@ -1,15 +1,14 @@
 # 英単語 読み上げ＆発音チェック単語帳
 
-書籍や記事から抽出した英単語・フレーズを、ブラウザ上で**音声読み上げ（Web Speech API）**および**マイク発音チェック**できる静的Webアプリケーションです。  
-サーバーサイド処理が不要なため、**GitHub Pages** でそのまま無料で公開・利用できます。
+書籍や記事から抽出した英単語・フレーズを、ブラウザ上で**音声読み上げ（Web Speech API）**および**マイク発音チェック**できる静的Webアプリケーションです。
 
 ## ファイル構成
 
 ```text
 .
-├── bin/merge_vocab.py   # 複数の単語JSONを統合・重複排除するPythonスクリプト
 ├── index.html       # 単語帳アプリ本体（HTML / CSS / JS）
 ├── vocab.json       # 単語データおよび書籍メタ情報
+├── merge_vocab.py   # 複数の単語JSONを統合・重複排除するPythonスクリプト
 └── README.md        # 本ドキュメント
 ```
 
@@ -61,4 +60,43 @@ python merge_vocab.py -o vocab.json vocab.json new_page34.json \
   --url "https://example.com/" \
   --source-file "page34.png" \
   --sort
+```
+
+---
+
+## 新しいページから単語JSONを出力するためのプロンプト例
+
+次回以降、新しいページの画像をアップロードして `vocab.json` 用のデータを生成する際は、以下のプロンプトをそのままコピーして使用できます。
+
+```text
+アップロードした画像の黄色いハイライト部分の英単語・フレーズについて、以下の仕様でJSONファイルを生成してください。
+改行（ハイフンによる単語の分割など）が含まれる場合は1つの単語に結合してください。
+
+【出力形式】
+- ファイル名: vocab_pXX.json（XXは画像のページ番号）
+- 文字コード: UTF-8
+- JSON構造:
+{
+  "meta": {
+    "title": "How to Read a Book",
+    "authors": [
+      "Mortimer J. Adler",
+      "Charles Van Doren"
+    ],
+    "url": "",
+    "source_files": [
+      "（アップロードした画像のファイル名）"
+    ],
+    "updated_at": "（今日の日付 YYYY-MM-DD）"
+  },
+  "words": [
+    {
+      "page": "p.XX",
+      "word": "英単語またはフレーズ",
+      "ipa": "/アメリカ英語の発音記号/",
+      "meaning": "文脈に即した日本語訳",
+      "context": "画像内の該当箇所を含む短い英文フレーズ"
+    }
+  ]
+}
 ```
