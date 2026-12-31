@@ -1,26 +1,8 @@
 [
   {
-    "id": "all-p32-36",
-    "title": "How to Read a Book (全統合版)",
-    "description": "p.32〜p.36 ハイライト全単語",
-    "path": "sample/vocab.json"
-  },
-  {
-    "id": "p34",
-    "title": "How to Read a Book (p.34)",
-    "description": "Inspectional Reading / Blurb",
-    "path": "sample/vocab_p34.json"
-  },
-  {
-    "id": "p35",
-    "title": "How to Read a Book (p.35)",
-    "description": "Active Skimming / Pulsebeat",
-    "path": "sample/vocab_p35.json"
-  },
-  {
-    "id": "p36",
-    "title": "How to Read a Book (p.36)",
-    "description": "Superficial Reading",
-    "path": "sample/vocab_p36.json"
+    "id": "how_to_read_a_book",
+    "title": "How to Read a Book",
+    "description": "how_to_read_a_book",
+    "path": "sample/how_to_read_a_book.json"
   }
 ]
