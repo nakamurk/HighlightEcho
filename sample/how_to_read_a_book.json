@@ -5,11 +5,13 @@
       "Mortimer J. Adler",
       "Charles Van Doren"
     ],
-    "url": "https://example.com/",
+    "url": "",
     "source_files": [
       "image_Ysa8XY.png",
       "image_KjH3Yo.png",
-      "page31.png"
+      "image_JLc456.png",
+      "image_Kz_aLj.png",
+      "image_N7Svs7.png"
     ],
     "updated_at": "2026-12-31"
   },
@@ -295,81 +297,396 @@
       "context": "will be attracted to a book with more or less mysterious chapter titles"
     },
     {
-      "page": "p.31",
-      "word": "inspectional",
-      "ipa": "/ɪnˈspɛkʃənəl/",
-      "meaning": "点検の",
-      "context": "Inspectional reading is a true level of reading."
+      "page": "p.34",
+      "word": "obtained",
+      "ipa": "/əbˈteɪnd/",
+      "meaning": "得られた、手に入れた",
+      "context": "as obtained from steps 1 and 2"
     },
     {
-      "page": "p.31",
-      "word": "distinct",
-      "ipa": "/dɪˈstɪŋkt/",
-      "meaning": "はっきり異なる、別個の",
-      "context": "It is quite distinct from the level that precedes it"
+      "page": "p.34",
+      "word": "crucial",
+      "ipa": "/ˈkruːʃl/",
+      "meaning": "極めて重要な、決定的な",
+      "context": "when you see terms listed that seem crucial"
     },
     {
-      "page": "p.31",
-      "word": "cumulative",
-      "ipa": "/ˈkjuːmjələtɪv/",
-      "meaning": "累積的な、積み重ね式の",
-      "context": "the levels of reading are cumulative."
+      "page": "p.34",
+      "word": "cited",
+      "ipa": "/ˈsaɪtɪd/",
+      "meaning": "引用された、言及された",
+      "context": "look up at least some of the passages cited"
     },
     {
-      "page": "p.31",
-      "word": "indeed",
-      "ipa": "/ɪnˈdiːd/",
-      "meaning": "実際、それどころか",
-      "context": "as, indeed, inspectional reading is contained in analytical reading"
+      "page": "p.34",
+      "word": "contain",
+      "ipa": "/kənˈteɪn/",
+      "meaning": "含む、収めている、入っている",
+      "context": "The passages you read may contain the crux"
     },
     {
-      "page": "p.31",
-      "word": "steadily",
-      "ipa": "/ˈstɛdɪli/",
-      "meaning": "着実に、とどこおりなく",
-      "context": "read an author's text more or less steadily"
+      "page": "p.34",
+      "word": "crux",
+      "ipa": "/krʌks/",
+      "meaning": "核心、最も重要な点、急所",
+      "context": "may contain the crux"
     },
     {
-      "page": "p.31",
-      "word": "stumble",
-      "ipa": "/ˈstʌmbəl/",
-      "meaning": "つまずく、引っかかる",
-      "context": "without stumbling over the grammar and syntax."
+      "page": "p.34",
+      "word": "hinges",
+      "ipa": "/ˈhɪndʒɪz/",
+      "meaning": "（～に）かかっている、依存する",
+      "context": "the point on which the whole book hinges"
     },
     {
-      "page": "p.31",
-      "word": "grammar",
-      "ipa": "/ˈɡræmər/",
-      "meaning": "文法",
-      "context": "without stumbling over the grammar and syntax."
+      "page": "p.34",
+      "word": "departure",
+      "ipa": "/dɪˈpɑːrtʃər/",
+      "meaning": "新しい試み、出発点、方向転換",
+      "context": "the new departure which is the key"
     },
     {
-      "page": "p.31",
-      "word": "syntax",
-      "ipa": "/ˈsɪntæks/",
-      "meaning": "構文、統語法",
-      "context": "without stumbling over the grammar and syntax."
+      "page": "p.34",
+      "word": "attitude",
+      "ipa": "/ˈætɪtuːd/",
+      "meaning": "姿勢、態度、考え方",
+      "context": "the key to the author's approach and attitude"
     },
     {
-      "page": "p.31",
-      "word": "involved",
-      "ipa": "/ɪnˈvɑːlvd/",
-      "meaning": "含まれる、必要とされる",
-      "context": "What, then, is involved in inspectional reading?"
+      "page": "p.34",
+      "word": "impression",
+      "ipa": "/ɪmˈpreʃn/",
+      "meaning": "印象、思い込み、考え",
+      "context": "Some people have the impression that a blurb"
     },
     {
-      "page": "p.31",
-      "word": "realize",
-      "ipa": "/ˈriːəlaɪz/",
-      "meaning": "理解する、はっきり認識する",
-      "context": "The first thing to realize is that there are two types of inspectional reading."
+      "page": "p.34",
+      "word": "blurb",
+      "ipa": "/blɜːrb/",
+      "meaning": "推薦文、本のカバー（帯や袖）の紹介文",
+      "context": "read the publisher's blurb"
     },
     {
-      "page": "p.31",
-      "word": "aspect",
-      "ipa": "/ˈæspɛkt/",
-      "meaning": "側面、一面",
-      "context": "They are aspects of a single skill"
+      "page": "p.34",
+      "word": "sheer puffery",
+      "ipa": "/ʃɪr ˈpʌfəri/",
+      "meaning": "まったくの誇大広告、単なるお世辞・持ち上げ",
+      "context": "is never anything but sheer puffery"
+    },
+    {
+      "page": "p.34",
+      "word": "admittedly",
+      "ipa": "/ədˈmɪtɪdli/",
+      "meaning": "確かに、もちろん（認めざるを得ないが）",
+      "context": "admittedly with the help of the publisher's public relations department"
+    },
+    {
+      "page": "p.34",
+      "word": "accurately",
+      "ipa": "/ˈækjərətli/",
+      "meaning": "正確に、的確に",
+      "context": "to summarize as accurately as they can the main points"
+    },
+    {
+      "page": "p.34",
+      "word": "ordinarily",
+      "ipa": "/ˌɔːrdnˈerəli/",
+      "meaning": "通常は、たいてい、普通は",
+      "context": "you will ordinarily be able to tell at a glance"
+    },
+    {
+      "page": "p.34",
+      "word": "aside",
+      "ipa": "/əˈsaɪd/",
+      "meaning": "脇へ、横に（put it aside: 脇に置く、いったん閉じる）",
+      "context": "you may put it aside"
+    },
+    {
+      "page": "p.35",
+      "word": "rather vague",
+      "ipa": "/ˈræðər veɪɡ/",
+      "meaning": "かなり漠然とした、やや曖昧な",
+      "context": "from your general and still rather vague knowledge"
+    },
+    {
+      "page": "p.35",
+      "word": "pivotal",
+      "ipa": "/ˈpɪvətl/",
+      "meaning": "極めて重要な、中心となる、要（かなめ）の",
+      "context": "chapters that seem to be pivotal to its argument"
+    },
+    {
+      "page": "p.35",
+      "word": "argument",
+      "ipa": "/ˈɑːrɡjəmənt/",
+      "meaning": "主張、論証、議論",
+      "context": "chapters that seem to be pivotal to its argument"
+    },
+    {
+      "page": "p.35",
+      "word": "dipping in",
+      "ipa": "/ˈdɪpɪŋ ɪn/",
+      "meaning": "ちょっと拾い読みする、ざっと目を通す",
+      "context": "turn the pages, dipping in here and there"
+    },
+    {
+      "page": "p.35",
+      "word": "sequence",
+      "ipa": "/ˈsiːkwəns/",
+      "meaning": "連続、順序（in sequence: 続けて、連続して）",
+      "context": "sometimes reading several pages in sequence"
+    },
+    {
+      "page": "p.35",
+      "word": "thumb",
+      "ipa": "/θʌm/",
+      "meaning": "パラパラとめくる（thumb through）",
+      "context": "Thumb through the book in this way"
+    },
+    {
+      "page": "p.35",
+      "word": "pulsebeat",
+      "ipa": "/ˈpʌlsbiːt/",
+      "meaning": "鼓動、脈拍（核心となる動き・リズム）",
+      "context": "listening for the basic pulsebeat of the matter"
+    },
+    {
+      "page": "p.35",
+      "word": "resist",
+      "ipa": "/rɪˈzɪst/",
+      "meaning": "我慢する、抵抗する、抑える",
+      "context": "Few authors can resist the temptation"
+    },
+    {
+      "page": "p.35",
+      "word": "temptation",
+      "ipa": "/tempˈteɪʃn/",
+      "meaning": "誘惑、衝動、～したい気持ち",
+      "context": "resist the temptation to sum up"
+    },
+    {
+      "page": "p.35",
+      "word": "sum up",
+      "ipa": "/sʌm ʌp/",
+      "meaning": "要約する、まとめる",
+      "context": "to sum up what they think is new and important"
+    },
+    {
+      "page": "p.35",
+      "word": "deal",
+      "ipa": "/diːl/",
+      "meaning": "量、程度（a good deal: かなりの量、多くのこと）",
+      "context": "You now know a good deal about the book"
+    },
+    {
+      "page": "p.35",
+      "word": "dig out",
+      "ipa": "/dɪɡ aʊt/",
+      "meaning": "掘り出す、見つけ出す、読み解く",
+      "context": "contains matter that you still want to dig out"
+    },
+    {
+      "page": "p.35",
+      "word": "accurately",
+      "ipa": "/ˈækjərətli/",
+      "meaning": "正確に、的確に",
+      "context": "classify the book even more accurately than before"
+    },
+    {
+      "page": "p.35",
+      "word": "arise",
+      "ipa": "/əˈraɪz/",
+      "meaning": "生じる、起こる、出てくる",
+      "context": "if the occasion should ever arise in the future"
+    },
+    {
+      "page": "p.35",
+      "word": "incidentally",
+      "ipa": "/ˌɪnsɪˈdentli/",
+      "meaning": "ちなみに、ところで、ついでながら",
+      "context": "This is a very active sort of reading, incidentally"
+    },
+    {
+      "page": "p.35",
+      "word": "faculties",
+      "ipa": "/ˈfækltiz/",
+      "meaning": "能力、知力、感覚機能（facultyの複数形）",
+      "context": "without having all your faculties awake and at work"
+    },
+    {
+      "page": "p.35",
+      "word": "daydreamed",
+      "ipa": "/ˈdeɪdriːmd/",
+      "meaning": "空想にふけった、ぼんやり考えた",
+      "context": "How many times have you daydreamed through pages"
+    },
+    {
+      "page": "p.35",
+      "word": "clues",
+      "ipa": "/kluːz/",
+      "meaning": "手がかり、ヒント（clueの複数形）",
+      "context": "like a detective looking for clues"
+    },
+    {
+      "page": "p.36",
+      "word": "clearer",
+      "ipa": "/ˈklɪrər/",
+      "meaning": "より明確な、より分かりやすい（clearの比較級）",
+      "context": "alert for anything that will make it clearer"
+    },
+    {
+      "page": "p.36",
+      "word": "heeding",
+      "ipa": "/ˈhiːdɪŋ/",
+      "meaning": "注意を払うこと、心に留めること（heedの動名詞）",
+      "context": "Heeding the suggestions we have made will help you"
+    },
+    {
+      "page": "p.36",
+      "word": "sustain",
+      "ipa": "/səˈsteɪn/",
+      "meaning": "維持する、持続させる、保つ",
+      "context": "will help you sustain this attitude"
+    },
+    {
+      "page": "p.36",
+      "word": "grasp",
+      "ipa": "/ɡræsp/",
+      "meaning": "理解する、把握する、つかむ",
+      "context": "pleased to see how much more you will grasp"
+    },
+    {
+      "page": "p.36",
+      "word": "relieved",
+      "ipa": "/rɪˈliːvd/",
+      "meaning": "ほっとした、安心した",
+      "context": "and relieved to discover how much easier it all can be"
+    },
+    {
+      "page": "p.36",
+      "word": "superficial",
+      "ipa": "/ˌsuːpərˈfɪʃl/",
+      "meaning": "表面的な、浅い、うわべだけの",
+      "context": "Inspectional Reading II: Superficial Reading"
+    },
+    {
+      "page": "p.36",
+      "word": "intentionally",
+      "ipa": "/ɪnˈtenʃənəli/",
+      "meaning": "意図的に、わざと",
+      "context": "The title of this section is intentionally provocative"
+    },
+    {
+      "page": "p.36",
+      "word": "provocative",
+      "ipa": "/prəˈvɑːkətɪv/",
+      "meaning": "挑発的な、刺激的な、議論を呼ぶような",
+      "context": "is intentionally provocative"
+    },
+    {
+      "page": "p.36",
+      "word": "ordinarily",
+      "ipa": "/ˌɔːrdnˈerəli/",
+      "meaning": "通常は、普通は、たいてい",
+      "context": "ordinarily has a negative connotation"
+    },
+    {
+      "page": "p.36",
+      "word": "connotation",
+      "ipa": "/ˌkɑːnəˈteɪʃn/",
+      "meaning": "言外の意味、含み、ニュアンス",
+      "context": "ordinarily has a negative connotation"
+    },
+    {
+      "page": "p.36",
+      "word": "struggling",
+      "ipa": "/ˈstrʌɡlɪŋ/",
+      "meaning": "苦闘すること、悪戦苦闘すること",
+      "context": "the experience of struggling fruitlessly with a difficult book"
+    },
+    {
+      "page": "p.36",
+      "word": "fruitlessly",
+      "ipa": "/ˈfruːtləsli/",
+      "meaning": "むなしく、実りなく、無駄に",
+      "context": "struggling fruitlessly with a difficult book"
+    },
+    {
+      "page": "p.36",
+      "word": "enlightenment",
+      "ipa": "/ɪnˈlaɪtnmənt/",
+      "meaning": "啓発、理解が深まること、知見を得ること",
+      "context": "begun with high hopes of enlightenment"
+    },
+    {
+      "page": "p.36",
+      "word": "conclude",
+      "ipa": "/kənˈkluːd/",
+      "meaning": "結論づける、判断する",
+      "context": "It is natural enough to conclude that it was a mistake"
+    },
+    {
+      "page": "p.36",
+      "word": "no matter how",
+      "ipa": "/noʊ ˈmætər haʊ/",
+      "meaning": "どれほど～であろうと、どんなに～でも",
+      "context": "no matter how difficult, need be a cause for despair"
+    },
+    {
+      "page": "p.36",
+      "word": "despair",
+      "ipa": "/dɪˈsper/",
+      "meaning": "絶望、失望、落胆",
+      "context": "need be a cause for despair"
+    },
+    {
+      "page": "p.36",
+      "word": "lies",
+      "ipa": "/laɪz/",
+      "meaning": "ある、存在する（lie in ～で「～にある」）",
+      "context": "The answer lies in an important and helpful rule"
+    },
+    {
+      "page": "p.36",
+      "word": "tackling",
+      "ipa": "/ˈtæklɪŋ/",
+      "meaning": "取り組むこと、挑むこと（tackleの動名詞）",
+      "context": "In tackling a difficult book for the first time"
+    },
+    {
+      "page": "p.36",
+      "word": "ponder",
+      "ipa": "/ˈpɑːndər/",
+      "meaning": "じっくり考える、熟考する",
+      "context": "without ever stopping to look up or ponder the things"
+    },
+    {
+      "page": "p.36",
+      "word": "concentrate",
+      "ipa": "/ˈkɑːnsntreɪt/",
+      "meaning": "集中する（concentrate on ～で「～に集中する」）",
+      "context": "Concentrate on these"
+    },
+    {
+      "page": "p.36",
+      "word": "undeterred",
+      "ipa": "/ˌʌndɪˈtɜːrd/",
+      "meaning": "ひるまずに、くじけずに、気後れせずに",
+      "context": "undeterred and undismayed by the paragraphs"
+    },
+    {
+      "page": "p.36",
+      "word": "undismayed",
+      "ipa": "/ˌʌndɪsˈmeɪd/",
+      "meaning": "動揺せずに、落胆せずに、狼狽せずに",
+      "context": "undeterred and undismayed by the paragraphs"
+    },
+    {
+      "page": "p.36",
+      "word": "stumbling blocks",
+      "ipa": "/ˈstʌmblɪŋ blɑːks/",
+      "meaning": "つまずきの石、障害、難関",
+      "context": "tripped up by any one of these stumbling blocks"
     }
   ]
 }
