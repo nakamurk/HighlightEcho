@@ -20,6 +20,9 @@
   body.index-open {
     padding-left: 112px;
   }
+  body.index-open.index-expanded {
+    padding-left: 224px;
+  }
   h1 {
     font-size: 1.4rem;
     text-align: center;
@@ -38,14 +41,18 @@
     box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.12);
     z-index: 1000;
     transform: translateX(-100%);
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, width 0.2s ease;
     display: flex;
     flex-direction: column;
-    padding: 8px 4px;
+    padding: 8px 6px;
     box-sizing: border-box;
+    user-select: none;
   }
   body.index-open .index-drawer {
     transform: translateX(0);
+  }
+  body.index-expanded .index-drawer {
+    width: 184px;
   }
   .index-toggle {
     position: absolute;
@@ -83,7 +90,6 @@
     padding-bottom: 4px;
     margin-bottom: 4px;
     border-bottom: 1px solid #e2e8f0;
-    user-select: none;
   }
   .index-list {
     flex: 1;
@@ -93,26 +99,86 @@
     overflow-y: auto;
     gap: 1px;
   }
-  .index-link {
+  body.index-expanded .index-list {
+    justify-content: flex-start;
+    gap: 2px;
+  }
+  .index-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .index-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
+    width: 100%;
+    background: transparent;
+    border: none;
     font-size: 0.78rem;
     font-weight: 700;
     color: #2b6cb0;
     border-radius: 4px;
-    padding: 2px 0;
+    padding: 2px 4px;
+    cursor: pointer;
     transition: background 0.15s, color 0.15s;
   }
-  .index-link:hover {
+  body.index-expanded .index-btn {
+    justify-content: space-between;
+    padding: 3px 6px;
+  }
+  .index-btn:hover {
     background: #ebf8ff;
     color: #1a365d;
   }
-  .index-link.disabled {
+  .index-btn.active-filter {
+    background: #2b6cb0;
+    color: #ffffff;
+  }
+  .index-btn.nested-open {
+    background: #e2e8f0;
+    color: #1a202c;
+  }
+  .index-btn.active-filter.nested-open {
+    background: #2b6cb0;
+    color: #ffffff;
+  }
+  .index-btn.disabled {
     color: #cbd5e0;
     pointer-events: none;
     font-weight: normal;
+  }
+  .nested-badge {
+    font-size: 0.68rem;
+    opacity: 0.8;
+  }
+  /* ネストされた単語リスト */
+  .nested-word-list {
+    list-style: none;
+    margin: 2px 0 4px 6px;
+    padding: 2px 0 2px 8px;
+    border-left: 2px solid #90cdf4;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nested-word-item {
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #2d3748;
+    padding: 3px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+  .nested-word-item:hover {
+    background: #ebf8ff;
+    color: #2b6cb0;
   }
 
   .meta-box {
@@ -177,6 +243,32 @@
     font-size: 0.9rem;
     background: #fff;
   }
+  .letter-filter-banner {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: #ebf8ff;
+    border: 1px solid #90cdf4;
+    color: #2c5282;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .letter-filter-banner.visible {
+    display: flex;
+  }
+  .btn-clear-letter {
+    background: #3182ce;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    border-radius: 5px;
+  }
+  .btn-clear-letter:hover {
+    background: #2b6cb0;
+  }
   .status-bar {
     font-size: 0.85rem;
     color: #4a5568;
@@ -197,7 +289,7 @@
     scroll-margin-top: 16px;
   }
   .card.highlight-jump {
-    animation: flashCard 1.2s ease;
+    animation: flashCard 1.4s ease;
   }
   @keyframes flashCard {
     0% { box-shadow: 0 0 0 3px #3182ce; background-color: #ebf8ff; }
@@ -293,8 +385,14 @@
     body.index-open {
       padding-left: 88px;
     }
+    body.index-open.index-expanded {
+      padding-left: 184px;
+    }
     .index-drawer {
       width: 56px;
+    }
+    body.index-expanded .index-drawer {
+      width: 156px;
     }
   }
 </style>
@@ -303,11 +401,11 @@
 
 <!-- 左側 A-Z Index ドロワー -->
 <aside class="index-drawer" id="index-drawer" aria-label="A-Z インデックス">
-  <button type="button" class="index-toggle" id="index-toggle" title="Indexを開閉 (Ctrl + ←)">
+  <button type="button" class="index-toggle" id="index-toggle" title="Indexを開閉 (Shift + ←)">
     <span class="arrow" id="index-arrow">◀</span>
     <span>A-Z</span>
   </button>
-  <div class="index-header">INDEX</div>
+  <div class="index-header" title="クリック: 移動 / Shift+クリック: 絞り込み / Alt+クリック: 左に単語リスト展開">INDEX</div>
   <nav class="index-list" id="index-list"></nav>
 </aside>
 
@@ -338,6 +436,11 @@
   </div>
 </div>
 
+<div class="letter-filter-banner" id="letter-filter-banner">
+  <span id="letter-filter-text"></span>
+  <button type="button" class="btn-clear-letter" id="clear-letter-btn">絞り込み解除 (すべて表示)</button>
+</div>
+
 <div class="status-bar" id="status-bar">
   データを読み込み中...（ローカルで直接開いた場合は上の「📂 vocab.json を読み込む」からファイルを選んでください）
 </div>
@@ -346,6 +449,11 @@
 
 <script>
 let allVocabData = [];
+let selectedLetter = null;
+let expandedNestedLetters = new Set();
+let isShiftHeld = false;
+let isAltHeld = false;
+
 const listContainer = document.getElementById("vocab-list");
 const statusBar = document.getElementById("status-bar");
 const pageFilter = document.getElementById("page-filter");
@@ -356,8 +464,35 @@ const pageTitle = document.getElementById("page-title");
 const indexList = document.getElementById("index-list");
 const indexToggle = document.getElementById("index-toggle");
 const indexArrow = document.getElementById("index-arrow");
+const letterFilterBanner = document.getElementById("letter-filter-banner");
+const letterFilterText = document.getElementById("letter-filter-text");
+const clearLetterBtn = document.getElementById("clear-letter-btn");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+// Shift / Alt キーの押下状態を追跡
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Shift") isShiftHeld = true;
+  if (e.key === "Alt") isAltHeld = true;
+
+  // Shift + 左矢印 (ArrowLeft) で左Index開閉
+  if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && e.key === "ArrowLeft") {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    e.preventDefault();
+    toggleIndex();
+  }
+});
+
+window.addEventListener("keyup", (e) => {
+  if (e.key === "Shift") isShiftHeld = false;
+  if (e.key === "Alt") isAltHeld = false;
+});
+
+window.addEventListener("blur", () => {
+  isShiftHeld = false;
+  isAltHeld = false;
+});
 
 // 左側 Index 開閉ロジック
 function setIndexOpen(isOpen) {
@@ -379,42 +514,137 @@ function toggleIndex() {
 
 indexToggle.addEventListener("click", toggleIndex);
 
-// Ctrl + 左矢印 (ArrowLeft) で開閉
-document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.key === "ArrowLeft") {
-    e.preventDefault();
-    toggleIndex();
-  }
+clearLetterBtn.addEventListener("click", () => {
+  selectedLetter = null;
+  renderList();
 });
 
-function buildAlphabetIndex(availableLetters) {
+function getFirstLetter(word) {
+  const match = String(word || "").trim().toUpperCase().match(/[A-Z]/);
+  return match ? match[0] : null;
+}
+
+function scrollToElement(el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const absoluteTop = window.pageYOffset + rect.top - 16;
+  window.scrollTo({ top: Math.max(0, absoluteTop), behavior: "smooth" });
+  el.classList.remove("highlight-jump");
+  void el.offsetWidth;
+  el.classList.add("highlight-jump");
+}
+
+function jumpToLetterCard(letter) {
+  scrollToElement(document.getElementById(`letter-${letter}`));
+}
+
+function buildAlphabetIndex(wordsByLetter) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   indexList.innerHTML = "";
 
-  alphabet.forEach(letter => {
-    const a = document.createElement("a");
-    a.textContent = letter;
-    a.className = "index-link";
+  // ネスト展開中の文字が1つでもあればドロワー幅を拡張
+  const hasAnyExpanded = [...expandedNestedLetters].some(l => wordsByLetter.has(l));
+  if (hasAnyExpanded) {
+    document.body.classList.add("index-expanded");
+  } else {
+    document.body.classList.remove("index-expanded");
+  }
 
-    if (availableLetters.has(letter)) {
-      a.href = `#letter-${letter}`;
-      a.title = `${letter} から始まる最初の単語へ移動`;
-      a.addEventListener("click", (e) => {
+  alphabet.forEach(letter => {
+    const group = document.createElement("div");
+    group.className = "index-group";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "index-btn";
+
+    const letterWords = wordsByLetter.get(letter) || [];
+    const isAvailable = letterWords.length > 0;
+    const isNestedOpen = isAvailable && expandedNestedLetters.has(letter);
+
+    if (selectedLetter === letter) {
+      btn.classList.add("active-filter");
+    }
+    if (isNestedOpen) {
+      btn.classList.add("nested-open");
+    }
+
+    if (hasAnyExpanded && isAvailable) {
+      btn.innerHTML = `<span>${letter}</span><span class="nested-badge">${isNestedOpen ? "▼" : letterWords.length}</span>`;
+    } else {
+      btn.textContent = letter;
+    }
+
+    if (isAvailable) {
+      btn.title = `クリック: 「${letter}」へ移動 / Shift+クリック: 「${letter}」で絞り込み / Alt+クリック: 左に単語リスト展開`;
+      btn.addEventListener("click", (e) => {
         e.preventDefault();
-        const target = document.getElementById(`letter-${letter}`);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-          target.classList.remove("highlight-jump");
-          void target.offsetWidth;
-          target.classList.add("highlight-jump");
+        const altPressed = e.altKey || isAltHeld;
+        const shiftPressed = e.shiftKey || isShiftHeld;
+
+        if (altPressed) {
+          // Alt + クリック：左のインデックス内にネストした単語リストを開閉
+          if (expandedNestedLetters.has(letter)) {
+            expandedNestedLetters.delete(letter);
+          } else {
+            expandedNestedLetters.add(letter);
+          }
+          buildAlphabetIndex(wordsByLetter);
+        } else if (shiftPressed) {
+          // Shift + クリック：メインリストを頭文字で絞り込み
+          selectedLetter = (selectedLetter === letter) ? null : letter;
+          renderList();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          // 通常クリック：メインリストの該当頭文字の先頭カードへジャンプ
+          if (selectedLetter !== null) {
+            selectedLetter = null;
+            renderList();
+            requestAnimationFrame(() => jumpToLetterCard(letter));
+          } else {
+            jumpToLetterCard(letter);
+          }
         }
       });
     } else {
-      a.classList.add("disabled");
-      a.removeAttribute("href");
+      btn.classList.add("disabled");
+      btn.disabled = true;
     }
 
-    indexList.appendChild(a);
+    group.appendChild(btn);
+
+    // Alt + クリックで展開されたネスト単語リスト
+    if (isNestedOpen) {
+      const ul = document.createElement("ul");
+      ul.className = "nested-word-list";
+
+      letterWords.forEach(entry => {
+        const li = document.createElement("li");
+        const wordBtn = document.createElement("button");
+        wordBtn.type = "button";
+        wordBtn.className = "nested-word-item";
+        wordBtn.textContent = entry.word;
+        wordBtn.title = `${entry.word}（クリックで該当カードへ移動）`;
+
+        wordBtn.addEventListener("click", () => {
+          // 別の文字で絞り込み中なら解除してから該当単語カードへスクロール
+          if (selectedLetter !== null && selectedLetter !== letter) {
+            selectedLetter = null;
+            renderList();
+            requestAnimationFrame(() => scrollToElement(document.getElementById(entry.cardId)));
+          } else {
+            scrollToElement(document.getElementById(entry.cardId));
+          }
+        });
+
+        li.appendChild(wordBtn);
+        ul.appendChild(li);
+      });
+
+      group.appendChild(ul);
+    }
+
+    indexList.appendChild(group);
   });
 }
 
@@ -474,38 +704,63 @@ function updatePageFilterOptions(data) {
 
 function renderList() {
   const selectedPage = pageFilter.value;
-  let items = selectedPage === "ALL"
+  const pageFilteredItems = selectedPage === "ALL"
     ? [...allVocabData]
     : allVocabData.filter(item => item.page === selectedPage);
 
+  // 現在のソート順をページ絞り込み後全体に適用（ネストリストの表示順と一致させるため）
   const order = sortOrder.value;
   if (order === "ASC") {
-    items.sort((a, b) => a.word.localeCompare(b.word, "en", { sensitivity: "base" }));
+    pageFilteredItems.sort((a, b) => a.word.localeCompare(b.word, "en", { sensitivity: "base" }));
   } else if (order === "DESC") {
-    items.sort((a, b) => b.word.localeCompare(a.word, "en", { sensitivity: "base" }));
+    pageFilteredItems.sort((a, b) => b.word.localeCompare(a.word, "en", { sensitivity: "base" }));
+  }
+
+  // 一意のカードIDを割り当てつつ、頭文字ごとの単語リストを構築
+  const wordsByLetter = new Map();
+  const decoratedItems = pageFilteredItems.map((item, idx) => {
+    const cardId = `vocab-card-${idx}`;
+    const letter = getFirstLetter(item.word);
+    if (letter) {
+      if (!wordsByLetter.has(letter)) {
+        wordsByLetter.set(letter, []);
+      }
+      wordsByLetter.get(letter).push({ word: item.word, cardId });
+    }
+    return { ...item, _cardId: cardId, _letter: letter };
+  });
+
+  const items = selectedLetter
+    ? decoratedItems.filter(item => item._letter === selectedLetter)
+    : decoratedItems;
+
+  if (selectedLetter) {
+    letterFilterBanner.classList.add("visible");
+    letterFilterText.textContent = `頭文字「${selectedLetter}」で始まる単語を表示中（${items.length}語）`;
+  } else {
+    letterFilterBanner.classList.remove("visible");
   }
 
   listContainer.innerHTML = "";
 
-  const assignedLetters = new Set();
+  const assignedFirstLetters = new Set();
 
   items.forEach((item, index) => {
     const card = document.createElement("div");
     card.className = "card";
+    card.id = item._cardId;
 
-    // 最初に出現する頭文字 (A-Z) にアンカーIDを付与
-    const firstCharMatch = item.word.trim().toUpperCase().match(/[A-Z]/);
-    if (firstCharMatch) {
-      const letter = firstCharMatch[0];
-      if (!assignedLetters.has(letter)) {
-        assignedLetters.add(letter);
-        card.id = `letter-${letter}`;
-      }
+    // 頭文字先頭ジャンプ用のアンカー要素
+    let letterAnchorHtml = "";
+    if (item._letter && !assignedFirstLetters.has(item._letter)) {
+      assignedFirstLetters.add(item._letter);
+      letterAnchorHtml = `<span id="letter-${item._letter}"></span>`;
     }
 
     const pageBadge = item.page ? `<span class="page-badge">${item.page}</span>` : "";
 
     card.innerHTML = `
+      ${letterAnchorHtml}
       <div class="top-row">
         <div class="word-info">
           ${pageBadge}
@@ -592,7 +847,7 @@ function renderList() {
     });
   });
 
-  buildAlphabetIndex(assignedLetters);
+  buildAlphabetIndex(wordsByLetter);
 }
 
 function loadData(rawData, sourceName) {
@@ -606,9 +861,11 @@ function loadData(rawData, sourceName) {
     statusBar.textContent = "❌ JSONデータの形式が正しくありません。";
     return;
   }
+  selectedLetter = null;
+  expandedNestedLetters.clear();
   updatePageFilterOptions(allVocabData);
   renderList();
-  statusBar.textContent = `✅ ${sourceName} から ${allVocabData.length} 語のデータを読み込みました。`;
+  statusBar.textContent = `✅ ${sourceName} から ${allVocabData.length} 語のデータを読み込みました。（左A-Z: クリックで移動 / Shift+クリックで絞り込み / Alt+クリックで左に単語リスト展開 / Shift+←で開閉）`;
 }
 
 jsonInput.addEventListener("change", (e) => {
@@ -626,11 +883,13 @@ jsonInput.addEventListener("change", (e) => {
   reader.readAsText(file);
 });
 
-pageFilter.addEventListener("change", renderList);
+pageFilter.addEventListener("change", () => {
+  selectedLetter = null;
+  renderList();
+});
 sortOrder.addEventListener("change", renderList);
 
-// 初期描画（データ未読込時もA-Z枠だけ表示）
-buildAlphabetIndex(new Set());
+buildAlphabetIndex(new Map());
 
 fetch("vocab.json")
   .then(res => {
