@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英単語 読み上げ＆発音チェック単語帳（A-Z Index付き）</title>
+<title>HighlightEcho - 英単語 読み上げ＆発音チェック単語帳</title>
 <style>
   html {
     scroll-behavior: smooth;
@@ -12,30 +12,199 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: #f4f6f9;
     color: #333;
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 20px 20px 20px 64px;
+    margin: 0;
+    padding: 0 20px 28px 64px;
     transition: padding-left 0.25s ease;
   }
   body.index-open {
-    padding-left: 112px;
+    padding-left: 120px;
   }
   body.index-open.index-expanded {
     padding-left: 224px;
   }
+  .main-container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* 常時表示の固定ヘッダー */
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(244, 246, 249, 0.96);
+    backdrop-filter: blur(6px);
+    padding: 14px 0 10px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
   h1 {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     text-align: center;
     color: #1a202c;
-    margin-bottom: 12px;
+    margin: 0 0 10px 0;
   }
+  .toolbar {
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 240px;
+  }
+  .file-label {
+    background-color: #4a5568;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .file-label:hover { background-color: #2d3748; }
+  input[type="file"] { display: none; }
+
+  /* 検索窓（インクリメンタルサーチ） */
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 170px;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 30px 7px 30px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #f8fafc;
+    color: #1a202c;
+    box-sizing: border-box;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: #3182ce;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.18);
+  }
+  .search-icon {
+    position: absolute;
+    left: 9px;
+    font-size: 0.85rem;
+    color: #718096;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    background: transparent;
+    border: none;
+    color: #718096;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    cursor: pointer;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear.visible {
+    display: block;
+  }
+  .search-clear:hover {
+    color: #1a202c;
+  }
+
+  .controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+  }
+  select {
+    padding: 7px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+    font-size: 0.85rem;
+    background: #fff;
+  }
+  .letter-filter-banner {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: #ebf8ff;
+    border: 1px solid #90cdf4;
+    color: #2c5282;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .letter-filter-banner.visible {
+    display: flex;
+  }
+  .btn-clear-letter {
+    background: #3182ce;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    border-radius: 5px;
+  }
+  .btn-clear-letter:hover {
+    background: #2b6cb0;
+  }
+
+  /* スクロールで隠れるメタ情報＆ステータスエリア */
+  .meta-box {
+    background: #fff;
+    border-left: 4px solid #3182ce;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: #2d3748;
+    display: none;
+  }
+  .meta-box div { margin-bottom: 4px; }
+  .meta-box div:last-child { margin-bottom: 0; }
+  .meta-label { font-weight: bold; color: #4a5568; margin-right: 6px; }
+
+  .status-bar {
+    font-size: 0.84rem;
+    color: #4a5568;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+  }
+
   /* 左側 A-Z Index サイドバー */
   .index-drawer {
     position: fixed;
     top: 12px;
     left: 0;
     bottom: 12px;
-    width: 68px;
+    width: 82px;
     background: #ffffff;
     border-radius: 0 12px 12px 0;
     box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.12);
@@ -52,7 +221,7 @@
     transform: translateX(0);
   }
   body.index-expanded .index-drawer {
-    width: 184px;
+    width: 188px;
   }
   .index-toggle {
     position: absolute;
@@ -107,50 +276,78 @@
     display: flex;
     flex-direction: column;
   }
-  .index-btn {
+  .index-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 100%;
+    justify-content: space-between;
+    border-radius: 4px;
+    padding: 1px 4px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .index-row:hover {
+    background: #ebf8ff;
+  }
+  .index-row.active-filter {
+    background: #2b6cb0;
+  }
+  .index-row.nested-open:not(.active-filter) {
+    background: #e2e8f0;
+  }
+  .index-row.disabled {
+    pointer-events: none;
+  }
+  .index-letter-btn {
+    flex: 1;
+    text-align: left;
     background: transparent;
     border: none;
     font-size: 0.78rem;
     font-weight: 700;
     color: #2b6cb0;
-    border-radius: 4px;
-    padding: 2px 4px;
+    padding: 2px 2px;
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    border-radius: 3px;
   }
-  body.index-expanded .index-btn {
-    justify-content: space-between;
-    padding: 3px 6px;
-  }
-  .index-btn:hover {
-    background: #ebf8ff;
-    color: #1a365d;
-  }
-  .index-btn.active-filter {
-    background: #2b6cb0;
+  .index-row.active-filter .index-letter-btn {
     color: #ffffff;
   }
-  .index-btn.nested-open {
-    background: #e2e8f0;
+  .index-row.nested-open:not(.active-filter) .index-letter-btn {
     color: #1a202c;
   }
-  .index-btn.active-filter.nested-open {
-    background: #2b6cb0;
-    color: #ffffff;
-  }
-  .index-btn.disabled {
+  .index-row.disabled .index-letter-btn {
     color: #cbd5e0;
-    pointer-events: none;
     font-weight: normal;
   }
-  .nested-badge {
+  .index-count-btn {
+    background: #edf2f7;
+    border: none;
+    color: #4a5568;
     font-size: 0.68rem;
-    opacity: 0.8;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.3;
+    min-width: 18px;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
   }
+  .index-count-btn:hover {
+    background: #3182ce;
+    color: #ffffff;
+  }
+  .index-row.active-filter .index-count-btn {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+  .index-row.active-filter .index-count-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .index-row.nested-open:not(.active-filter) .index-count-btn {
+    background: #4a5568;
+    color: #ffffff;
+  }
+
   /* ネストされた単語リスト */
   .nested-word-list {
     list-style: none;
@@ -181,102 +378,6 @@
     color: #2b6cb0;
   }
 
-  .meta-box {
-    background: #fff;
-    border-left: 4px solid #3182ce;
-    padding: 12px 16px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    margin-bottom: 14px;
-    font-size: 0.88rem;
-    color: #2d3748;
-    display: none;
-  }
-  .meta-box div { margin-bottom: 4px; }
-  .meta-box div:last-child { margin-bottom: 0; }
-  .meta-label { font-weight: bold; color: #4a5568; margin-right: 6px; }
-  .toolbar {
-    background: #fff;
-    padding: 14px 18px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-    margin-bottom: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .file-loader {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .file-label {
-    background-color: #4a5568;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-block;
-  }
-  .file-label:hover { background-color: #2d3748; }
-  input[type="file"] { display: none; }
-  .controls-right {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .filter-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-  }
-  select {
-    padding: 7px 10px;
-    border-radius: 6px;
-    border: 1px solid #cbd5e0;
-    font-size: 0.9rem;
-    background: #fff;
-  }
-  .letter-filter-banner {
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    background: #ebf8ff;
-    border: 1px solid #90cdf4;
-    color: #2c5282;
-    padding: 10px 14px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .letter-filter-banner.visible {
-    display: flex;
-  }
-  .btn-clear-letter {
-    background: #3182ce;
-    color: #fff;
-    padding: 5px 12px;
-    font-size: 0.82rem;
-    border-radius: 5px;
-  }
-  .btn-clear-letter:hover {
-    background: #2b6cb0;
-  }
-  .status-bar {
-    font-size: 0.85rem;
-    color: #4a5568;
-    margin-bottom: 14px;
-    padding: 8px 12px;
-    background: #e2e8f0;
-    border-radius: 6px;
-  }
   .card {
     background: #fff;
     border-radius: 10px;
@@ -286,7 +387,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    scroll-margin-top: 16px;
+    scroll-margin-top: 135px;
   }
   .card.highlight-jump {
     animation: flashCard 1.4s ease;
@@ -378,18 +479,28 @@
   .result-ng { background-color: #fed7d7; color: #742a2a; display: block; }
   .result-info { background-color: #bee3f8; color: #2a4365; display: block; }
 
+  .empty-state {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px 20px;
+    text-align: center;
+    color: #718096;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
   @media (max-width: 600px) {
     body {
-      padding: 16px 14px 16px 46px;
+      padding: 0 12px 24px 46px;
     }
     body.index-open {
-      padding-left: 88px;
+      padding-left: 98px;
     }
     body.index-open.index-expanded {
       padding-left: 184px;
     }
     .index-drawer {
-      width: 56px;
+      width: 68px;
     }
     body.index-expanded .index-drawer {
       width: 156px;
@@ -405,51 +516,65 @@
     <span class="arrow" id="index-arrow">◀</span>
     <span>A-Z</span>
   </button>
-  <div class="index-header" title="クリック: 移動 / Shift+クリック: 絞り込み / Alt+クリック: 左に単語リスト展開">INDEX</div>
+  <div class="index-header" title="文字クリック: 移動 / Shift+クリック: 絞り込み / 数字またはAlt+クリック: リスト展開">INDEX</div>
   <nav class="index-list" id="index-list"></nav>
 </aside>
 
-<h1 id="page-title">英単語 読み上げ＆発音チェック単語帳</h1>
+<div class="main-container">
+  <!-- 常時表示の固定ヘッダー -->
+  <header class="sticky-header">
+    <h1 id="page-title">HighlightEcho 単語帳</h1>
 
-<div class="meta-box" id="meta-box"></div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label class="file-label" for="json-input">📂 vocab.json</label>
+        <input type="file" id="json-input" accept=".json">
 
-<div class="toolbar">
-  <div class="file-loader">
-    <label class="file-label" for="json-input">📂 vocab.json を読み込む</label>
-    <input type="file" id="json-input" accept=".json">
-  </div>
-  <div class="controls-right">
-    <div class="filter-group">
-      <label for="sort-order">並び順:</label>
-      <select id="sort-order">
-        <option value="ASC" selected>アルファベット順 (A → Z)</option>
-        <option value="DESC">アルファベット逆順 (Z → A)</option>
-        <option value="ORIGINAL">元の登録順</option>
-      </select>
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="単語・意味・例文を検索..." autocomplete="off">
+          <button type="button" id="search-clear" class="search-clear" title="検索をクリア">✕</button>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <div class="filter-group">
+          <label for="sort-order">並び順:</label>
+          <select id="sort-order">
+            <option value="ASC" selected>A → Z</option>
+            <option value="DESC">Z → A</option>
+            <option value="ORIGINAL">登録順</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="page-filter">ページ:</label>
+          <select id="page-filter">
+            <option value="ALL">すべて</option>
+          </select>
+        </div>
+      </div>
     </div>
-    <div class="filter-group">
-      <label for="page-filter">ページ:</label>
-      <select id="page-filter">
-        <option value="ALL">すべて表示</option>
-      </select>
+
+    <div class="letter-filter-banner" id="letter-filter-banner">
+      <span id="letter-filter-text"></span>
+      <button type="button" class="btn-clear-letter" id="clear-letter-btn">絞り込み解除 (すべて表示)</button>
     </div>
+  </header>
+
+  <!-- スクロール時に隠れるメタ情報・ステータスバー -->
+  <div class="meta-box" id="meta-box"></div>
+
+  <div class="status-bar" id="status-bar">
+    データを読み込み中...（ローカルで直接開いた場合は上の「📂 vocab.json」からファイルを選んでください）
   </div>
-</div>
 
-<div class="letter-filter-banner" id="letter-filter-banner">
-  <span id="letter-filter-text"></span>
-  <button type="button" class="btn-clear-letter" id="clear-letter-btn">絞り込み解除 (すべて表示)</button>
+  <div id="vocab-list"></div>
 </div>
-
-<div class="status-bar" id="status-bar">
-  データを読み込み中...（ローカルで直接開いた場合は上の「📂 vocab.json を読み込む」からファイルを選んでください）
-</div>
-
-<div id="vocab-list"></div>
 
 <script>
 let allVocabData = [];
 let selectedLetter = null;
+let searchQuery = "";
 let expandedNestedLetters = new Set();
 let isShiftHeld = false;
 let isAltHeld = false;
@@ -459,6 +584,8 @@ const statusBar = document.getElementById("status-bar");
 const pageFilter = document.getElementById("page-filter");
 const sortOrder = document.getElementById("sort-order");
 const jsonInput = document.getElementById("json-input");
+const searchInput = document.getElementById("search-input");
+const searchClear = document.getElementById("search-clear");
 const metaBox = document.getElementById("meta-box");
 const pageTitle = document.getElementById("page-title");
 const indexList = document.getElementById("index-list");
@@ -470,12 +597,10 @@ const clearLetterBtn = document.getElementById("clear-letter-btn");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-// Shift / Alt キーの押下状態を追跡
 window.addEventListener("keydown", (e) => {
   if (e.key === "Shift") isShiftHeld = true;
   if (e.key === "Alt") isAltHeld = true;
 
-  // Shift + 左矢印 (ArrowLeft) で左Index開閉
   if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && e.key === "ArrowLeft") {
     const tag = document.activeElement ? document.activeElement.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -494,7 +619,6 @@ window.addEventListener("blur", () => {
   isAltHeld = false;
 });
 
-// 左側 Index 開閉ロジック
 function setIndexOpen(isOpen) {
   if (isOpen) {
     document.body.classList.add("index-open");
@@ -519,6 +643,21 @@ clearLetterBtn.addEventListener("click", () => {
   renderList();
 });
 
+// インクリメンタル検索イベント
+searchInput.addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  searchClear.classList.toggle("visible", searchQuery.length > 0);
+  renderList();
+});
+
+searchClear.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("visible");
+  searchInput.focus();
+  renderList();
+});
+
 function getFirstLetter(word) {
   const match = String(word || "").trim().toUpperCase().match(/[A-Z]/);
   return match ? match[0] : null;
@@ -526,8 +665,10 @@ function getFirstLetter(word) {
 
 function scrollToElement(el) {
   if (!el) return;
+  const header = document.querySelector(".sticky-header");
+  const headerHeight = header ? header.offsetHeight : 120;
   const rect = el.getBoundingClientRect();
-  const absoluteTop = window.pageYOffset + rect.top - 16;
+  const absoluteTop = window.pageYOffset + rect.top - headerHeight - 12;
   window.scrollTo({ top: Math.max(0, absoluteTop), behavior: "smooth" });
   el.classList.remove("highlight-jump");
   void el.offsetWidth;
@@ -538,11 +679,19 @@ function jumpToLetterCard(letter) {
   scrollToElement(document.getElementById(`letter-${letter}`));
 }
 
+function toggleNestedLetter(letter, wordsByLetter) {
+  if (expandedNestedLetters.has(letter)) {
+    expandedNestedLetters.delete(letter);
+  } else {
+    expandedNestedLetters.add(letter);
+  }
+  buildAlphabetIndex(wordsByLetter);
+}
+
 function buildAlphabetIndex(wordsByLetter) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   indexList.innerHTML = "";
 
-  // ネスト展開中の文字が1つでもあればドロワー幅を拡張
   const hasAnyExpanded = [...expandedNestedLetters].some(l => wordsByLetter.has(l));
   if (hasAnyExpanded) {
     document.body.classList.add("index-expanded");
@@ -554,49 +703,42 @@ function buildAlphabetIndex(wordsByLetter) {
     const group = document.createElement("div");
     group.className = "index-group";
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "index-btn";
+    const row = document.createElement("div");
+    row.className = "index-row";
 
     const letterWords = wordsByLetter.get(letter) || [];
     const isAvailable = letterWords.length > 0;
     const isNestedOpen = isAvailable && expandedNestedLetters.has(letter);
 
     if (selectedLetter === letter) {
-      btn.classList.add("active-filter");
+      row.classList.add("active-filter");
     }
     if (isNestedOpen) {
-      btn.classList.add("nested-open");
+      row.classList.add("nested-open");
+    }
+    if (!isAvailable) {
+      row.classList.add("disabled");
     }
 
-    if (hasAnyExpanded && isAvailable) {
-      btn.innerHTML = `<span>${letter}</span><span class="nested-badge">${isNestedOpen ? "▼" : letterWords.length}</span>`;
-    } else {
-      btn.textContent = letter;
-    }
+    const letterBtn = document.createElement("button");
+    letterBtn.type = "button";
+    letterBtn.className = "index-letter-btn";
+    letterBtn.textContent = letter;
 
     if (isAvailable) {
-      btn.title = `クリック: 「${letter}」へ移動 / Shift+クリック: 「${letter}」で絞り込み / Alt+クリック: 左に単語リスト展開`;
-      btn.addEventListener("click", (e) => {
+      letterBtn.title = `クリック: 「${letter}」へ移動 / Shift+クリック: 「${letter}」で絞り込み / Alt+クリック: 左リスト開閉`;
+      letterBtn.addEventListener("click", (e) => {
         e.preventDefault();
         const altPressed = e.altKey || isAltHeld;
         const shiftPressed = e.shiftKey || isShiftHeld;
 
         if (altPressed) {
-          // Alt + クリック：左のインデックス内にネストした単語リストを開閉
-          if (expandedNestedLetters.has(letter)) {
-            expandedNestedLetters.delete(letter);
-          } else {
-            expandedNestedLetters.add(letter);
-          }
-          buildAlphabetIndex(wordsByLetter);
+          toggleNestedLetter(letter, wordsByLetter);
         } else if (shiftPressed) {
-          // Shift + クリック：メインリストを頭文字で絞り込み
           selectedLetter = (selectedLetter === letter) ? null : letter;
           renderList();
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-          // 通常クリック：メインリストの該当頭文字の先頭カードへジャンプ
           if (selectedLetter !== null) {
             selectedLetter = null;
             renderList();
@@ -606,14 +748,26 @@ function buildAlphabetIndex(wordsByLetter) {
           }
         }
       });
+
+      const countBtn = document.createElement("button");
+      countBtn.type = "button";
+      countBtn.className = "index-count-btn";
+      countBtn.textContent = isNestedOpen ? `▼${letterWords.length}` : `${letterWords.length}`;
+      countBtn.title = `クリックで「${letter}」の単語リストを開閉 (${letterWords.length}語)`;
+      countBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleNestedLetter(letter, wordsByLetter);
+      });
+
+      row.appendChild(letterBtn);
+      row.appendChild(countBtn);
     } else {
-      btn.classList.add("disabled");
-      btn.disabled = true;
+      letterBtn.disabled = true;
+      row.appendChild(letterBtn);
     }
 
-    group.appendChild(btn);
+    group.appendChild(row);
 
-    // Alt + クリックで展開されたネスト単語リスト
     if (isNestedOpen) {
       const ul = document.createElement("ul");
       ul.className = "nested-word-list";
@@ -627,7 +781,6 @@ function buildAlphabetIndex(wordsByLetter) {
         wordBtn.title = `${entry.word}（クリックで該当カードへ移動）`;
 
         wordBtn.addEventListener("click", () => {
-          // 別の文字で絞り込み中なら解除してから該当単語カードへスクロール
           if (selectedLetter !== null && selectedLetter !== letter) {
             selectedLetter = null;
             renderList();
@@ -692,7 +845,7 @@ function renderMeta(meta) {
 
 function updatePageFilterOptions(data) {
   const pages = [...new Set(data.map(item => item.page).filter(Boolean))];
-  pageFilter.innerHTML = '<option value="ALL">すべて表示 (' + data.length + '語)</option>';
+  pageFilter.innerHTML = '<option value="ALL">すべて (' + data.length + '語)</option>';
   pages.forEach(p => {
     const count = data.filter(d => d.page === p).length;
     const opt = document.createElement("option");
@@ -704,21 +857,32 @@ function updatePageFilterOptions(data) {
 
 function renderList() {
   const selectedPage = pageFilter.value;
-  const pageFilteredItems = selectedPage === "ALL"
+  let baseItems = selectedPage === "ALL"
     ? [...allVocabData]
     : allVocabData.filter(item => item.page === selectedPage);
 
-  // 現在のソート順をページ絞り込み後全体に適用（ネストリストの表示順と一致させるため）
-  const order = sortOrder.value;
-  if (order === "ASC") {
-    pageFilteredItems.sort((a, b) => a.word.localeCompare(b.word, "en", { sensitivity: "base" }));
-  } else if (order === "DESC") {
-    pageFilteredItems.sort((a, b) => b.word.localeCompare(a.word, "en", { sensitivity: "base" }));
+  // 検索窓によるインクリメンタルフィルタリング（単語・日本語訳・例文・ページ対象）
+  const q = searchQuery.trim().toLowerCase();
+  if (q) {
+    baseItems = baseItems.filter(item => {
+      const w = (item.word || "").toLowerCase();
+      const m = (item.meaning || "").toLowerCase();
+      const c = (item.context || "").toLowerCase();
+      const p = (item.page || "").toLowerCase();
+      return w.includes(q) || m.includes(q) || c.includes(q) || p.includes(q);
+    });
   }
 
-  // 一意のカードIDを割り当てつつ、頭文字ごとの単語リストを構築
+  // ソート適用
+  const order = sortOrder.value;
+  if (order === "ASC") {
+    baseItems.sort((a, b) => a.word.localeCompare(b.word, "en", { sensitivity: "base" }));
+  } else if (order === "DESC") {
+    baseItems.sort((a, b) => b.word.localeCompare(a.word, "en", { sensitivity: "base" }));
+  }
+
   const wordsByLetter = new Map();
-  const decoratedItems = pageFilteredItems.map((item, idx) => {
+  const decoratedItems = baseItems.map((item, idx) => {
     const cardId = `vocab-card-${idx}`;
     const letter = getFirstLetter(item.word);
     if (letter) {
@@ -743,6 +907,15 @@ function renderList() {
 
   listContainer.innerHTML = "";
 
+  if (items.length === 0 && allVocabData.length > 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "条件に一致する単語が見つかりませんでした。";
+    listContainer.appendChild(empty);
+    buildAlphabetIndex(wordsByLetter);
+    return;
+  }
+
   const assignedFirstLetters = new Set();
 
   items.forEach((item, index) => {
@@ -750,7 +923,6 @@ function renderList() {
     card.className = "card";
     card.id = item._cardId;
 
-    // 頭文字先頭ジャンプ用のアンカー要素
     let letterAnchorHtml = "";
     if (item._letter && !assignedFirstLetters.has(item._letter)) {
       assignedFirstLetters.add(item._letter);
@@ -862,10 +1034,13 @@ function loadData(rawData, sourceName) {
     return;
   }
   selectedLetter = null;
+  searchQuery = "";
+  searchInput.value = "";
+  searchClear.classList.remove("visible");
   expandedNestedLetters.clear();
   updatePageFilterOptions(allVocabData);
   renderList();
-  statusBar.textContent = `✅ ${sourceName} から ${allVocabData.length} 語のデータを読み込みました。（左A-Z: クリックで移動 / Shift+クリックで絞り込み / Alt+クリックで左に単語リスト展開 / Shift+←で開閉）`;
+  statusBar.textContent = `✅ ${sourceName} から ${allVocabData.length} 語のデータを読み込みました。（左A-Z: 文字クリックで移動 / Shift+クリックで絞り込み / 数字またはAlt+クリックで単語リスト開閉 / Shift+←でサイドバー開閉）`;
 }
 
 jsonInput.addEventListener("change", (e) => {
@@ -898,7 +1073,7 @@ fetch("vocab.json")
   })
   .then(data => loadData(data, "vocab.json (自動)"))
   .catch(() => {
-    statusBar.textContent = "ℹ️ ローカルファイルとして開かれています。上の「📂 vocab.json を読み込む」ボタンを押して vocab.json を指定してください。";
+    statusBar.textContent = "ℹ️ ローカルファイルとして開かれています。上の「📂 vocab.json」ボタンを押して vocab.json を指定してください。";
   });
 </script>
 
