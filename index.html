@@ -513,6 +513,15 @@
     flex-direction: column;
     gap: 8px;
   }
+  .preset-empty {
+    font-size: 0.76rem;
+    color: #718096;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e0;
+    border-radius: 8px;
+    padding: 12px;
+    line-height: 1.5;
+  }
   .preset-card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -741,11 +750,11 @@
     <span class="preset-title">📚 プリセット (sample)</span>
     <span class="preset-shortcut-hint">Shift + →</span>
   </div>
-  <p class="preset-desc"><code>sample/</code> フォルダ内のJSONを選択して即座に読み込みます。</p>
+  <p class="preset-desc"><code>sample/presets.json</code> の定義または選択した <code>sample/</code> フォルダ内のJSONを読み込みます。</p>
   <div class="preset-list" id="preset-list"></div>
   <div class="preset-footer">
-    <label class="btn-folder-pick" for="sample-dir-input" title="ローカル環境で sample フォルダを直接選択して一覧に追加">
-      📁 sampleフォルダを選択して追加
+    <label class="btn-folder-pick" for="sample-dir-input" title="ローカル環境で sample フォルダを直接選択して一覧を読み込み">
+      📁 sampleフォルダを選択して読込
     </label>
     <input type="file" id="sample-dir-input" webkitdirectory directory multiple accept=".json">
   </div>
@@ -809,34 +818,9 @@
 </div>
 
 <script>
-// sample/ フォルダのデフォルトプリセット定義（sample/presets.json があれば自動上書き可能）
-let presetCatalog = [
-  {
-    id: "all-p32-36",
-    title: "How to Read a Book (全統合版)",
-    description: "p.32〜p.36 ハイライト全単語",
-    path: "sample/vocab.json"
-  },
-  {
-    id: "p34",
-    title: "How to Read a Book (p.34)",
-    description: "Inspectional Reading / Blurb",
-    path: "sample/vocab_p34.json"
-  },
-  {
-    id: "p35",
-    title: "How to Read a Book (p.35)",
-    description: "Active Skimming / Pulsebeat",
-    path: "sample/vocab_p35.json"
-  },
-  {
-    id: "p36",
-    title: "How to Read a Book (p.36)",
-    description: "Superficial Reading",
-    path: "sample/vocab_p36.json"
-  }
-];
-
+// HTML内にはプリセットをハードコードせず、sample/presets.json または sample フォルダ選択から動的取得する
+let presetCatalog = [];
+let presetLoadState = "LOADING"; // "LOADING" | "LOADED" | "EMPTY"
 let activePresetPath = null;
 let allVocabData = [];
 let selectedLetter = null;
@@ -940,6 +924,19 @@ presetToggle.addEventListener("click", togglePreset);
 // プリセット描画＆ロード
 function renderPresetList() {
   presetList.innerHTML = "";
+
+  if (presetCatalog.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "preset-empty";
+    if (presetLoadState === "LOADING") {
+      empty.textContent = "sample/presets.json を確認中...";
+    } else {
+      empty.innerHTML = "プリセットが未読込です。<br>サーバー環境では <code>sample/presets.json</code> を配置するか、ローカル環境では下の「📁 sampleフォルダを選択して読込」から <code>sample</code> フォルダを選択してください。";
+    }
+    presetList.appendChild(empty);
+    return;
+  }
+
   presetCatalog.forEach((preset) => {
     const card = document.createElement("div");
     card.className = "preset-card";
@@ -982,7 +979,7 @@ function loadPreset(preset) {
       renderPresetList();
     })
     .catch(() => {
-      statusBar.textContent = `⚠️ ${preset.path} を直接取得できませんでした（file:// で開いている場合は下の「📁 sampleフォルダを選択して追加」から sample フォルダを選択してください）。`;
+      statusBar.textContent = `⚠️ ${preset.path} を取得できませんでした（file:// で直接開いている場合は右メニュー下部の「📁 sampleフォルダを選択して読込」から sample フォルダを選択してください）。`;
     });
 }
 
@@ -1019,14 +1016,17 @@ sampleDirInput.addEventListener("change", async (e) => {
     }
   }
 
+  presetLoadState = loadedPresets.length > 0 ? "LOADED" : "EMPTY";
   if (loadedPresets.length > 0) {
     presetCatalog = loadedPresets;
     renderPresetList();
     statusBar.textContent = `✅ フォルダから ${loadedPresets.length} 件のプリセットを右メニューに登録しました。`;
+  } else {
+    renderPresetList();
   }
 });
 
-// sample/presets.json が存在する場合はマニフェストからプリセット一覧を自動取得
+// sample/presets.json からプリセット一覧を外部取得（HTMLにはハードコードしない）
 fetch("sample/presets.json")
   .then(res => {
     if (!res.ok) throw new Error("No manifest");
@@ -1035,11 +1035,15 @@ fetch("sample/presets.json")
   .then(list => {
     if (Array.isArray(list) && list.length > 0) {
       presetCatalog = list;
-      renderPresetList();
+      presetLoadState = "LOADED";
+    } else {
+      presetLoadState = "EMPTY";
     }
+    renderPresetList();
   })
   .catch(() => {
-    // 存在しない場合はデフォルトの presetCatalog を維持
+    presetLoadState = "EMPTY";
+    renderPresetList();
   });
 
 clearLetterBtn.addEventListener("click", () => {
