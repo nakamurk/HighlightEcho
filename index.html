@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英単語 読み上げ＆発音チェック単語帳（アルファベット順）</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    text-align: center;
+    color: #1a202c;
+    margin-bottom: 12px;
+  }
+  .toolbar {
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .file-loader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .file-label {
+    background-color: #4a5568;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .file-label:hover { background-color: #2d3748; }
+  input[type="file"] { display: none; }
+  .controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  select {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  .status-bar {
+    font-size: 0.85rem;
+    color: #4a5568;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .word-info {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .page-badge {
+    font-size: 0.75rem;
+    background: #edf2f7;
+    color: #4a5568;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .word {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2b6cb0;
+  }
+  .ipa {
+    font-size: 0.95rem;
+    color: #718096;
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  }
+  .meaning {
+    font-size: 1rem;
+    color: #2d3748;
+  }
+  .context {
+    font-size: 0.85rem;
+    color: #4a5568;
+    background: #edf2f7;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-speak { background-color: #3182ce; color: white; }
+  .btn-speak:hover { background-color: #2b6cb0; }
+  .btn-speak-ctx { background-color: #e2e8f0; color: #2d3748; }
+  .btn-speak-ctx:hover { background-color: #cbd5e0; }
+  .btn-mic { background-color: #38a169; color: white; }
+  .btn-mic:hover { background-color: #2f855a; }
+  .btn-mic.listening {
+    background-color: #e53e3e;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+  .result-box {
+    font-size: 0.9rem;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: none;
+  }
+  .result-ok { background-color: #c6f6d5; color: #22543d; display: block; }
+  .result-ng { background-color: #fed7d7; color: #742a2a; display: block; }
+  .result-info { background-color: #bee3f8; color: #2a4365; display: block; }
+</style>
+</head>
+<body>
+
+<h1>How to Read a Book 単語帳</h1>
+
+<div class="toolbar">
+  <div class="file-loader">
+    <label class="file-label" for="json-input">📂 vocab.json を読み込む</label>
+    <input type="file" id="json-input" accept=".json">
+  </div>
+  <div class="controls-right">
+    <div class="filter-group">
+      <label for="sort-order">並び順:</label>
+      <select id="sort-order">
+        <option value="ASC" selected>アルファベット順 (A → Z)</option>
+        <option value="DESC">アルファベット逆順 (Z → A)</option>
+        <option value="ORIGINAL">元の登録順</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="page-filter">ページ:</label>
+      <select id="page-filter">
+        <option value="ALL">すべて表示</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="status-bar" id="status-bar">
+  データを読み込み中...（ローカルで直接開いた場合は上の「📂 vocab.json を読み込む」からファイルを選んでください）
+</div>
+
+<div id="vocab-list"></div>
+
+<script>
+let allVocabData = [];
+const listContainer = document.getElementById("vocab-list");
+const statusBar = document.getElementById("status-bar");
+const pageFilter = document.getElementById("page-filter");
+const sortOrder = document.getElementById("sort-order");
+const jsonInput = document.getElementById("json-input");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function speakText(text) {
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+  window.speechSynthesis.speak(utterance);
+}
+
+function normalize(str) {
+  return str.toLowerCase().replace(/[.,!?'"-]/g, "").trim();
+}
+
+function updatePageFilterOptions(data) {
+  const pages = [...new Set(data.map(item => item.page).filter(Boolean))];
+  pageFilter.innerHTML = '<option value="ALL">すべて表示 (' + data.length + '語)</option>';
+  pages.forEach(p => {
+    const count = data.filter(d => d.page === p).length;
+    const opt = document.createElement("option");
+    opt.value = p;
+    opt.textContent = `${p} (${count}語)`;
+    pageFilter.appendChild(opt);
+  });
+}
+
+function renderList() {
+  const selectedPage = pageFilter.value;
+  let items = selectedPage === "ALL"
+    ? [...allVocabData]
+    : allVocabData.filter(item => item.page === selectedPage);
+
+  const order = sortOrder.value;
+  if (order === "ASC") {
+    items.sort((a, b) => a.word.localeCompare(b.word, "en", { sensitivity: "base" }));
+  } else if (order === "DESC") {
+    items.sort((a, b) => b.word.localeCompare(a.word, "en", { sensitivity: "base" }));
+  }
+
+  listContainer.innerHTML = "";
+
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const pageBadge = item.page ? `<span class="page-badge">${item.page}</span>` : "";
+
+    card.innerHTML = `
+      <div class="top-row">
+        <div class="word-info">
+          ${pageBadge}
+          <span class="word">${item.word}</span>
+          <span class="ipa">${item.ipa || ""}</span>
+        </div>
+        <div class="meaning">${item.meaning}</div>
+      </div>
+      ${item.context ? `<div class="context">例文: "${item.context}"</div>` : ""}
+      <div class="controls">
+        <button class="btn-speak" data-text="${item.word.replace(/"/g, '&quot;')}">🔊 単語を聞く</button>
+        ${item.context ? `<button class="btn-speak-ctx" data-text="${item.context.replace(/"/g, '&quot;')}">🔈 例文を聞く</button>` : ""}
+        <button class="btn-mic" id="mic-btn-${index}">🎤 発音チェック</button>
+      </div>
+      <div class="result-box" id="res-${index}"></div>
+    `;
+
+    listContainer.appendChild(card);
+
+    card.querySelectorAll(".btn-speak, .btn-speak-ctx").forEach(btn => {
+      btn.addEventListener("click", () => speakText(btn.getAttribute("data-text")));
+    });
+
+    const micBtn = document.getElementById(`mic-btn-${index}`);
+    const resBox = document.getElementById(`res-${index}`);
+
+    micBtn.addEventListener("click", () => {
+      if (!SpeechRecognition) {
+        resBox.className = "result-box result-ng";
+        resBox.textContent = "お使いのブラウザは音声認識に対応していません。ChromeまたはEdgeをお試しください。";
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+
+      micBtn.classList.add("listening");
+      micBtn.textContent = "🎙️ 聞き取り中... 話してください";
+      resBox.className = "result-box result-info";
+      resBox.textContent = `「${item.word}」または例文を発音してください...`;
+
+      recognition.onresult = (event) => {
+        const transcripts = [];
+        for (let i = 0; i < event.results[0].length; i++) {
+          transcripts.push(event.results[0][i].transcript);
+        }
+        const bestMatch = transcripts[0];
+        const targetWord = normalize(item.word);
+        const targetCtx = item.context ? normalize(item.context) : "";
+
+        const isMatch = transcripts.some(t => {
+          const normT = normalize(t);
+          return normT === targetWord || normT.includes(targetWord) || (targetCtx && normT === targetCtx);
+        });
+
+        if (isMatch) {
+          resBox.className = "result-box result-ok";
+          resBox.textContent = `✅ OK! 認識結果: "${bestMatch}"`;
+        } else {
+          resBox.className = "result-box result-ng";
+          resBox.textContent = `❌ 認識結果: "${bestMatch}" （もう一度試すか、例文で発音してみてください）`;
+        }
+      };
+
+      recognition.onerror = (event) => {
+        resBox.className = "result-box result-ng";
+        if (event.error === "not-allowed") {
+          resBox.textContent = "エラー: マイクの使用が許可されていません。ブラウザの設定を確認してください。";
+        } else if (event.error === "no-speech") {
+          resBox.textContent = "音声が聞き取れませんでした。もう一度ボタンを押して話してください。";
+        } else {
+          resBox.textContent = `認識エラーが発生しました (${event.error})`;
+        }
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎤 発音チェック";
+      };
+
+      recognition.start();
+    });
+  });
+}
+
+function loadData(data, sourceName) {
+  allVocabData = data;
+  updatePageFilterOptions(data);
+  renderList();
+  statusBar.textContent = `✅ ${sourceName} から ${data.length} 語のデータを読み込みました。`;
+}
+
+jsonInput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const parsed = JSON.parse(event.target.result);
+      loadData(parsed, file.name);
+    } catch (err) {
+      statusBar.textContent = "❌ JSONファイルの形式が正しくありません。";
+    }
+  };
+  reader.readAsText(file);
+});
+
+pageFilter.addEventListener("change", renderList);
+sortOrder.addEventListener("change", renderList);
+
+fetch("vocab.json")
+  .then(res => {
+    if (!res.ok) throw new Error("Not found");
+    return res.json();
+  })
+  .then(data => loadData(data, "vocab.json (自動)"))
+  .catch(() => {
+    statusBar.textContent = "ℹ️ ローカルファイルとして開かれています。上の「📂 vocab.json を読み込む」ボタンを押して vocab.json を指定してください。";
+  });
+</script>
+
+</body>
+</html>
