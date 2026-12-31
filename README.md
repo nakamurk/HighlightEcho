@@ -1,34 +1,43 @@
-# 英単語 読み上げ＆発音チェック単語帳
+# HighlightEcho - 英単語 読み上げ＆発音チェック単語帳
 
-書籍や記事から抽出した英単語・フレーズを、ブラウザ上で**音声読み上げ（Web Speech API）**および**マイク発音チェック**できる静的Webアプリケーションです。
+書籍や記事のハイライト箇所から抽出した英単語・フレーズを、音声合成（Text-to-Speech）による読み上げと、Web Speech API によるマイク発音チェックで学習できるWeb単語帳アプリです。
 
 ## ファイル構成
 
-```text
-.
-├── index.html       # 単語帳アプリ本体（HTML / CSS / JS）
-├── vocab.json       # 単語データおよび書籍メタ情報
-├── merge_vocab.py   # 複数の単語JSONを統合・重複排除するPythonスクリプト
-└── README.md        # 本ドキュメント
-```
+* `index.html`: 単語帳アプリ本体（ブラウザで直接開いて動作）
+* `vocab.json`: 書籍メタ情報および単語データ（32〜35ページ・全73語収録）
+* `merge_vocab.py`: 複数の単語JSONファイルを重複排除して1つの `vocab.json` に統合するPythonスクリプト
 
-## `vocab.json` のデータ構造
+## 主な機能と操作方法
 
-`meta` オブジェクトに書籍・出典のメタ情報を、`words` 配列に各単語のデータを格納します。
+* **常時表示ヘッダー & 見出し語インクリメンタル検索**:
+  * ヘッダーは画面上部に常時固定表示され、書籍メタ情報とステータスバーはスクロール時に隠れます。
+  * **検索窓（見出し語のみ対象）**: 文字を入力するごとに、**見出し語（`word`）のみ**を対象にリアルタイムで候補が絞り込まれます（日本語訳・例文・ページ番号は検索対象外です）。
+  * **検索モード切替トグル（`前方` / `部分`）**:
+    * **`前方`（デフォルト）**: 見出し語の先頭一致で絞り込みます。
+    * **`部分`**: 見出し語の部分一致で絞り込みます。
+* **音声読み上げ & 発音チェック**:
+  * **🔊 単語を聞く / 🔈 例文を聞く**: ブラウザの英語音声合成で発音を確認できます。
+  * **🎤 発音チェック**: マイクに向かって単語または例文を発音すると、音声認識結果と正誤判定を表示します（Google Chrome / Microsoft Edge 推奨）。
+* **左側 A-Z インデックスバーの操作**:
+  * **文字クリック（A〜Z）**: 該当する頭文字から始まる最初の単語カードへスムーズにジャンプします。
+  * **`Shift` + クリック（A〜Z）**: その頭文字で始まる単語のみにリストを絞り込み表示します（再クリックまたは「絞り込み解除」で全件表示に戻ります）。
+  * **右端の単語数バッジクリック または `Alt` + クリック**: 左インデックス内にその頭文字の単語リストをネスト展開・収納します（展開された単語をクリックすると該当カードへ直接移動します）。
+  * **`Shift` + `←`（左矢印キー）**: 左側の A-Z インデックスバー全体の開閉（トグル）を行います。
+
+## 今後の実装予定（Future Features）
+
+* **正規表現検索（Regex Search）**: 検索窓で見出し語を正規表現パターン（例: `^a.*e$`, `ing$`）で柔軟にフィルタリングする機能
+
+## `vocab.json` のデータ形式
 
 ```json
 {
   "meta": {
     "title": "How to Read a Book",
-    "authors": [
-      "Mortimer J. Adler",
-      "Charles Van Doren"
-    ],
-    "url": "https://example.com/",
-    "source_files": [
-      "page32.png",
-      "page33.png"
-    ],
+    "authors": ["Mortimer J. Adler", "Charles Van Doren"],
+    "url": "",
+    "source_files": ["image_Ysa8XY.png", "image_KjH3Yo.png", "image_JLc456.png", "image_Kz_aLj.png"],
     "updated_at": "2026-12-31"
   },
   "words": [
@@ -43,59 +52,56 @@
 }
 ```
 
-## JSONマージスクリプト (`merge_vocab.py`) の使い方
+## 複数JSONファイルのマージ方法（`merge_vocab.py`）
 
-新しいページや章の単語JSONを追加した際、`merge_vocab.py` を使うと重複を排除しながら既存の `vocab.json` に統合できます（Python 3.9以上・標準ライブラリのみで動作）。
+新しく抽出したページごとのJSONファイルを既存の `vocab.json` に統合するには、以下のコマンドを実行します（Python 3 標準ライブラリのみで動作）。
 
-### 基本的なマージ
 ```bash
-python merge_vocab.py -o vocab.json vocab.json new_page34.json
+python merge_vocab.py vocab.json vocab_p36.json -o vocab.json
 ```
 
-### メタ情報を指定・追記しながらマージ（アルファベット順ソート付き）
+メタ情報を上書き・追加したい場合はオプションを指定できます。
+
 ```bash
-python merge_vocab.py -o vocab.json vocab.json new_page34.json \
+python merge_vocab.py vocab.json vocab_p36.json -o vocab.json \
   --title "How to Read a Book" \
   --author "Mortimer J. Adler" \
-  --url "https://example.com/" \
-  --source-file "page34.png" \
-  --sort
+  --author "Charles Van Doren" \
+  --url "https://example.com/"
 ```
 
 ---
 
-## 新しいページから単語JSONを出力するためのプロンプト例
+## 新しいページ画像から同じ形式のJSONを生成するためのプロンプト
 
-次回以降、新しいページの画像をアップロードして `vocab.json` 用のデータを生成する際は、以下のプロンプトをそのままコピーして使用できます。
+次回以降、新しいページの画像をアップロードして単語JSONを生成する際は、以下のプロンプトをコピーして使用してください。
 
 ```text
-アップロードした画像の黄色いハイライト部分の英単語・フレーズについて、以下の仕様でJSONファイルを生成してください。
-改行（ハイフンによる単語の分割など）が含まれる場合は1つの単語に結合してください。
+添付した書籍ページの画像から、黄色くハイライトされた英単語・フレーズを上から順にすべて抽出し、以下の仕様でJSONファイルを出力してください。
 
-【出力形式】
-- ファイル名: vocab_pXX.json（XXは画像のページ番号）
-- 文字コード: UTF-8
-- JSON構造:
+【抽出・整形ルール】
+1. 行末のハイフンによる改行分断（例: re-ferred → referred）は元の正しいスペルに結合すること。
+2. 文脈（品詞や用法）に即したアメリカ英語のIPA発音記号（/ ... /）を付与すること。
+3. 文脈に合った自然な日本語訳を付与すること。
+4. 画像内の該当箇所から短い英文フレーズを抜き出して context に設定すること。
+5. ページ番号を "p.XX" 形式で page に設定すること。
+
+【出力JSONスキーマ】
 {
   "meta": {
     "title": "How to Read a Book",
-    "authors": [
-      "Mortimer J. Adler",
-      "Charles Van Doren"
-    ],
+    "authors": ["Mortimer J. Adler", "Charles Van Doren"],
     "url": "",
-    "source_files": [
-      "（アップロードした画像のファイル名）"
-    ],
-    "updated_at": "（今日の日付 YYYY-MM-DD）"
+    "source_files": ["アップロードした画像ファイル名"],
+    "updated_at": "YYYY-MM-DD"
   },
   "words": [
     {
       "page": "p.XX",
       "word": "英単語またはフレーズ",
-      "ipa": "/アメリカ英語の発音記号/",
-      "meaning": "文脈に即した日本語訳",
-      "context": "画像内の該当箇所を含む短い英文フレーズ"
+      "ipa": "/発音記号/",
+      "meaning": "日本語訳",
+      "context": "画像内の該当する短い英文フレーズ"
     }
   ]
 }

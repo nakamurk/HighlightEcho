@@ -58,9 +58,9 @@
   .toolbar-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex: 1;
-    min-width: 240px;
+    min-width: 280px;
   }
   .file-label {
     background-color: #4a5568;
@@ -76,17 +76,23 @@
   .file-label:hover { background-color: #2d3748; }
   input[type="file"] { display: none; }
 
-  /* 検索窓（インクリメンタルサーチ） */
+  /* 検索窓＆モード切替トグル */
+  .search-container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 200px;
+    gap: 4px;
+  }
   .search-wrapper {
     position: relative;
     flex: 1;
-    min-width: 170px;
     display: flex;
     align-items: center;
   }
   .search-input {
     width: 100%;
-    padding: 7px 30px 7px 30px;
+    padding: 7px 28px 7px 28px;
     border: 1px solid #cbd5e0;
     border-radius: 6px;
     font-size: 0.9rem;
@@ -103,14 +109,14 @@
   }
   .search-icon {
     position: absolute;
-    left: 9px;
+    left: 8px;
     font-size: 0.85rem;
     color: #718096;
     pointer-events: none;
   }
   .search-clear {
     position: absolute;
-    right: 6px;
+    right: 5px;
     background: transparent;
     border: none;
     color: #718096;
@@ -125,6 +131,34 @@
   }
   .search-clear:hover {
     color: #1a202c;
+  }
+  .search-mode-toggle {
+    display: inline-flex;
+    background: #edf2f7;
+    border-radius: 6px;
+    padding: 2px;
+    border: 1px solid #cbd5e0;
+    flex-shrink: 0;
+  }
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: #4a5568;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-btn:hover {
+    color: #1a202c;
+  }
+  .mode-btn.active {
+    background: #3182ce;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
   }
 
   .controls-right {
@@ -530,10 +564,16 @@
         <label class="file-label" for="json-input">📂 vocab.json</label>
         <input type="file" id="json-input" accept=".json">
 
-        <div class="search-wrapper">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="search-input" class="search-input" placeholder="単語・意味・例文を検索..." autocomplete="off">
-          <button type="button" id="search-clear" class="search-clear" title="検索をクリア">✕</button>
+        <div class="search-container">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" class="search-input" placeholder="見出し語を前方一致で検索（例: ac）..." autocomplete="off">
+            <button type="button" id="search-clear" class="search-clear" title="検索をクリア">✕</button>
+          </div>
+          <div class="search-mode-toggle" role="group" aria-label="検索モード切替">
+            <button type="button" class="mode-btn active" data-mode="PREFIX" title="見出し語の先頭一致で検索">前方</button>
+            <button type="button" class="mode-btn" data-mode="PARTIAL" title="見出し語の部分一致で検索">部分</button>
+          </div>
         </div>
       </div>
 
@@ -575,6 +615,7 @@
 let allVocabData = [];
 let selectedLetter = null;
 let searchQuery = "";
+let searchMode = "PREFIX"; // "PREFIX" | "PARTIAL"
 let expandedNestedLetters = new Set();
 let isShiftHeld = false;
 let isAltHeld = false;
@@ -586,6 +627,7 @@ const sortOrder = document.getElementById("sort-order");
 const jsonInput = document.getElementById("json-input");
 const searchInput = document.getElementById("search-input");
 const searchClear = document.getElementById("search-clear");
+const modeButtons = document.querySelectorAll(".mode-btn");
 const metaBox = document.getElementById("meta-box");
 const pageTitle = document.getElementById("page-title");
 const indexList = document.getElementById("index-list");
@@ -641,6 +683,22 @@ indexToggle.addEventListener("click", toggleIndex);
 clearLetterBtn.addEventListener("click", () => {
   selectedLetter = null;
   renderList();
+});
+
+// 検索モードトグル処理（検索対象は見出し語のみ）
+const modePlaceholders = {
+  PREFIX: "見出し語を前方一致で検索（例: ac）...",
+  PARTIAL: "見出し語を部分一致で検索（例: ing）..."
+};
+
+modeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    searchMode = btn.getAttribute("data-mode");
+    modeButtons.forEach(b => b.classList.toggle("active", b === btn));
+    searchInput.placeholder = modePlaceholders[searchMode] || "見出し語を検索...";
+    searchInput.focus();
+    renderList();
+  });
 });
 
 // インクリメンタル検索イベント
@@ -861,16 +919,21 @@ function renderList() {
     ? [...allVocabData]
     : allVocabData.filter(item => item.page === selectedPage);
 
-  // 検索窓によるインクリメンタルフィルタリング（単語・日本語訳・例文・ページ対象）
-  const q = searchQuery.trim().toLowerCase();
-  if (q) {
-    baseItems = baseItems.filter(item => {
-      const w = (item.word || "").toLowerCase();
-      const m = (item.meaning || "").toLowerCase();
-      const c = (item.context || "").toLowerCase();
-      const p = (item.page || "").toLowerCase();
-      return w.includes(q) || m.includes(q) || c.includes(q) || p.includes(q);
-    });
+  // 検索モードに応じたフィルタリング（見出し語 item.word のみ対象）
+  const rawQ = searchQuery.trim();
+  if (rawQ) {
+    const q = rawQ.toLowerCase();
+    if (searchMode === "PREFIX") {
+      baseItems = baseItems.filter(item => {
+        const w = (item.word || "").trim().toLowerCase();
+        return w.startsWith(q);
+      });
+    } else if (searchMode === "PARTIAL") {
+      baseItems = baseItems.filter(item => {
+        const w = (item.word || "").toLowerCase();
+        return w.includes(q);
+      });
+    }
   }
 
   // ソート適用
@@ -910,7 +973,7 @@ function renderList() {
   if (items.length === 0 && allVocabData.length > 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "条件に一致する単語が見つかりませんでした。";
+    empty.textContent = "条件に一致する見出し語が見つかりませんでした。";
     listContainer.appendChild(empty);
     buildAlphabetIndex(wordsByLetter);
     return;
